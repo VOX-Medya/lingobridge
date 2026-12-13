@@ -1,0 +1,1525 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lingobridge – AI Translator for WPML 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lingobridge\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T23:45:08+00:00\n"
+"PO-Revision-Date: 2026-12-13T11:48:13+00:00\n"
+"Language: tr_TR\n"
+"X-Domain: lingobridge\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Plugin Name of the plugin
+#: lingobridge.php:3
+msgid "Lingobridge – AI Translator for WPML"
+msgstr "Lingobridge – WPML için Yapay Zekâ Çevirmeni"
+
+#. Description of the plugin
+#: lingobridge.php:4
+msgid "Translate a finished WordPress site into new languages in one go: content, Elementor, Gutenberg, ACF, Yoast SEO and All in One SEO fields, slugs, categories and menus. Uses your own WPML installation and your own translation API keys."
+msgstr "Hazır bir WordPress sitesini tek seferde yeni dillere çevirir: içerik, Elementor, Gutenberg, ACF, Yoast SEO ve All in One SEO alanları, URL'ler, kategoriler ve menüler. Kendi WPML kurulumunuzu ve kendi çeviri API anahtarlarınızı kullanır."
+
+#. Author of the plugin
+#: lingobridge.php:8
+msgid "Mehmet Aksoy"
+msgstr "Mehmet Aksoy"
+
+#: src/Admin/Admin.php:50
+#: src/Admin/Admin.php:172
+msgid "Lingobridge"
+msgstr "Lingobridge"
+
+#: src/Admin/Admin.php:51
+#: src/Admin/Admin.php:128
+#: src/Admin/Admin.php:155
+msgid "Translate site"
+msgstr "Siteyi çevir"
+
+#: src/Admin/Admin.php:52
+#: src/Admin/Admin.php:204
+msgid "Translation jobs"
+msgstr "Çeviri işleri"
+
+#: src/Admin/Admin.php:52
+#: src/Admin/Admin.php:156
+msgid "Jobs & reports"
+msgstr "İşler ve raporlar"
+
+#: src/Admin/Admin.php:53
+#: src/Admin/Admin.php:220
+#: views/settings.php:320
+msgid "Translation memory"
+msgstr "Çeviri belleği"
+
+#: src/Admin/Admin.php:54
+#: views/settings.php:132
+msgid "Lingobridge settings"
+msgstr "Lingobridge ayarları"
+
+#: src/Admin/Admin.php:54
+#: src/Admin/Admin.php:158
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/Admin/Admin.php:141
+#: src/Admin/Donation.php:93
+#: src/Admin/Donation.php:119
+#: assets/js/admin.js:255
+msgid "Support the project"
+msgstr "Projeye destek ol"
+
+#: src/Admin/Admin.php:157
+msgid "Memory"
+msgstr "Bellek"
+
+#: src/Admin/Admin.php:191
+#: assets/js/admin.js:1042
+msgid "Translate your site"
+msgstr "Sitenizi çevirin"
+
+#: src/Admin/Admin.php:191
+msgid "Choose languages, try one page, then let the whole site translate in the background."
+msgstr "Dilleri seçin, tek sayfayla deneyin, sonra tüm site arka planda çevrilsin."
+
+#: src/Admin/Admin.php:193
+#: src/Admin/Admin.php:222
+msgid "This screen needs JavaScript."
+msgstr "Bu ekran JavaScript gerektirir."
+
+#: src/Admin/Admin.php:204
+msgid "Follow running translations, check every item and publish finished drafts."
+msgstr "Süren çevirileri izleyin, her öğeyi kontrol edin ve biten taslakları yayınlayın."
+
+#: src/Admin/Admin.php:220
+msgid "Every text the translation service returned is kept here and reused. Fix a wording once and later translations use it."
+msgstr "Çeviri servisinin döndürdüğü her metin burada saklanır ve yeniden kullanılır. Bir ifadeyi bir kez düzeltin, sonraki çeviriler onu kullansın."
+
+#: src/Admin/Admin.php:234
+#: assets/js/admin.js:118
+#: assets/js/memory.js:223
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: src/Admin/Admin.php:257
+msgid "You are not allowed to do this."
+msgstr "Bunu yapma yetkiniz yok."
+
+#: src/Admin/Admin.php:273
+msgid "Set in wp-config.php"
+msgstr "wp-config.php içinde tanımlı"
+
+#. translators: %s: last characters of the key
+#: src/Admin/Admin.php:277
+#, php-format
+msgid "Saved (%s). Leave empty to keep it."
+msgstr "Kayıtlı (%s). Korumak için boş bırakın."
+
+#. translators: %s: last characters of the key
+#: src/Admin/Admin.php:277
+msgid "Not set"
+msgstr "Ayarlı değil"
+
+#. translators: %s: author name
+#: src/Admin/Donation.php:75
+#: assets/js/admin.js:250
+#, php-format,js-format
+msgid "Made by %s"
+msgstr "%s tarafından geliştiriliyor"
+
+#: src/Admin/Donation.php:107
+#: assets/js/admin.js:246
+msgid "Support Lingobridge"
+msgstr "Lingobridge'i destekleyin"
+
+#: src/Admin/Donation.php:115
+msgid "This plugin is free and open source."
+msgstr "Bu eklenti ücretsiz ve açık kaynaktır."
+
+#: src/Admin/Donation.php:116
+msgid "If it saved you time, you can support its development."
+msgstr "Size zaman kazandırdıysa geliştirilmesine destek olabilirsiniz."
+
+#: src/Admin/Donation.php:120
+#: assets/js/admin.js:256
+msgid "Don’t show again"
+msgstr "Bir daha gösterme"
+
+#: src/Content/Adapters/Cf7Adapter.php:41
+msgid "Form"
+msgstr "Form"
+
+#: src/Content/Adapters/CustomFieldsAdapter.php:51
+msgid "Custom fields"
+msgstr "Özel alanlar"
+
+#. translators: %s: list of widget names
+#: src/Content/Adapters/ElementorAdapter.php:202
+#, php-format
+msgid "Check the texts of these Elementor widgets, they are not in our list: %s."
+msgstr "Şu Elementor bileşenlerinin metinlerini kontrol edin, listemizde yoklar: %s."
+
+#: src/Content/Adapters/WooAdapter.php:40
+msgid "Product details"
+msgstr "Ürün ayrıntıları"
+
+#: src/Content/Adapters/WooAdapter.php:182
+msgid "WooCommerce Multilingual did not create the variations of this product. Open the product in WooCommerce Multilingual to check it."
+msgstr "WooCommerce Multilingual bu ürünün varyasyonlarını oluşturmadı. Kontrol etmek için ürünü WooCommerce Multilingual'da açın."
+
+#: src/Environment.php:31
+msgid "WPML is active"
+msgstr "WPML etkin"
+
+#. translators: %s: version
+#: src/Environment.php:31
+#, php-format
+msgid "Version %s"
+msgstr "Sürüm %s"
+
+#. translators: %s: version
+#: src/Environment.php:32
+msgid "WPML is not set up yet"
+msgstr "WPML kurulumu henüz bitmemiş"
+
+#. translators: %s: version
+#: src/Environment.php:32
+msgid "Finish WPML’s own setup wizard first, then come back here."
+msgstr "Önce WPML'in kendi kurulum sihirbazını bitirin, sonra buraya dönün."
+
+#: src/Environment.php:36
+msgid "Languages are set up"
+msgstr "Diller ayarlı"
+
+#: src/Environment.php:37
+msgid "No second language yet"
+msgstr "Henüz ikinci bir dil yok"
+
+#: src/Environment.php:37
+msgid "Add the languages you want in WPML → Languages first."
+msgstr "Önce istediğiniz dilleri WPML → Diller bölümünden ekleyin."
+
+#: src/Environment.php:39
+msgid "WPML is not active"
+msgstr "WPML etkin değil"
+
+#: src/Environment.php:39
+msgid "Install and set up WPML Multilingual CMS; this plugin uses it to store the translations."
+msgstr "WPML Multilingual CMS'i kurup ayarlayın; bu eklenti çevirileri onun içinde saklar."
+
+#: src/Environment.php:44
+msgid "WPML String Translation is active"
+msgstr "WPML String Translation etkin"
+
+#: src/Environment.php:45
+msgid "WPML String Translation is not active"
+msgstr "WPML String Translation etkin değil"
+
+#: src/Environment.php:45
+msgid "Needed for site texts: SEO title templates, breadcrumbs, field labels, widget titles and the tagline. Pages, posts, SEO, categories and menus work without it."
+msgstr "Site metinleri için gerekir: SEO başlık şablonları, içerik yolu (breadcrumb) metinleri, alan etiketleri, bileşen başlıkları ve slogan. Sayfalar, yazılar, SEO, kategoriler ve menüler onsuz da çalışır."
+
+#: src/Environment.php:49
+msgid "Yoast SEO and Yoast SEO Multilingual are active"
+msgstr "Yoast SEO ve Yoast SEO Multilingual etkin"
+
+#: src/Environment.php:50
+msgid "Yoast SEO Multilingual is missing"
+msgstr "Yoast SEO Multilingual eksik"
+
+#: src/Environment.php:50
+msgid "WPML needs this free add-on so Yoast sitemaps, canonical links and hreflang work per language."
+msgstr "Yoast site haritaları, canonical bağlantılar ve hreflang'ın her dilde çalışması için WPML'in bu ücretsiz eklentisi gerekir."
+
+#: src/Environment.php:53
+msgid "All in One SEO detected"
+msgstr "All in One SEO bulundu"
+
+#: src/Environment.php:53
+msgid "SEO titles, descriptions, keyphrases and social texts will be translated."
+msgstr "SEO başlıkları, açıklamalar, anahtar ifadeler ve sosyal medya metinleri çevrilecek."
+
+#: src/Environment.php:56
+msgid "Rank Math detected"
+msgstr "Rank Math bulundu"
+
+#: src/Environment.php:56
+msgid "SEO titles, descriptions, keywords and social texts will be translated."
+msgstr "SEO başlıkları, açıklamalar, anahtar kelimeler ve sosyal medya metinleri çevrilecek."
+
+#: src/Environment.php:59
+msgid "Elementor detected"
+msgstr "Elementor bulundu"
+
+#: src/Environment.php:59
+msgid "Widget texts and templates will be translated; page settings are copied."
+msgstr "Bileşen metinleri ve şablonlar çevrilecek; sayfa ayarları kopyalanacak."
+
+#. translators: %s: provider
+#: src/Environment.php:67
+#, php-format
+msgid "%s has no API key"
+msgstr "%s için API anahtarı yok"
+
+#. translators: %s: provider
+#: src/Environment.php:67
+msgid "Add your key on the Settings page."
+msgstr "Anahtarınızı Ayarlar sayfasından ekleyin."
+
+#. translators: %s: provider
+#: src/Environment.php:70
+#, php-format
+msgid "Translating with %s"
+msgstr "%s ile çevriliyor"
+
+#: src/Environment.php:75
+msgid "WP-Cron is turned off"
+msgstr "WP-Cron kapalı"
+
+#: src/Environment.php:75
+msgid "Translation runs while the progress screen is open, or when your server cron calls wp-cron.php."
+msgstr "Çeviri, ilerleme ekranı açıkken ya da sunucu cron'unuz wp-cron.php'yi çağırdığında ilerler."
+
+#: src/Environment.php:77
+msgid "Background processing is available"
+msgstr "Arka plan işleme kullanılabilir"
+
+#: src/Jobs/JobService.php:92
+msgid "WPML is not active."
+msgstr "WPML etkin değil."
+
+#: src/Jobs/JobService.php:96
+#: assets/js/admin.js:851
+msgid "Choose at least one language."
+msgstr "En az bir dil seçin."
+
+#: src/Jobs/JobService.php:104
+msgid "There is nothing to translate in the chosen content types."
+msgstr "Seçilen içerik türlerinde çevrilecek bir şey yok."
+
+#: src/Jobs/JobService.php:108
+msgid "The job could not be saved."
+msgstr "İş kaydedilemedi."
+
+#: src/Jobs/JobService.php:128
+msgid "Choose a page or post that WPML translates."
+msgstr "WPML'in çevirdiği bir sayfa ya da yazı seçin."
+
+#: src/Jobs/JobService.php:131
+#: src/Jobs/Runner.php:198
+#: src/Jobs/Runner.php:204
+#: src/Jobs/Runner.php:210
+#: src/Jobs/Runner.php:216
+#: src/Jobs/Runner.php:222
+#: src/Writer/MediaWriter.php:168
+#: src/Writer/MediaWriter.php:221
+#: src/Writer/PostWriter.php:144
+msgid "You are not allowed to edit this item."
+msgstr "Bu öğeyi düzenleme yetkiniz yok."
+
+#: src/Jobs/JobService.php:135
+msgid "Choose a target language."
+msgstr "Bir hedef dil seçin."
+
+#: src/Jobs/JobService.php:172
+#: src/Rest/Controller.php:270
+msgid "Job not found."
+msgstr "İş bulunamadı."
+
+#: src/Jobs/JobService.php:190
+msgid "This job was stopped. Start a new translation instead; finished items are kept."
+msgstr "Bu iş durdurulmuş. Bunun yerine yeni bir çeviri başlatın; biten öğeler korunur."
+
+#: src/Jobs/JobService.php:206
+msgid "Unknown action."
+msgstr "Bilinmeyen işlem."
+
+#: src/Jobs/Runner.php:113
+msgid "The user who started this translation can no longer translate. Start it again from your account."
+msgstr "Bu çeviriyi başlatan kullanıcının artık çeviri yetkisi yok. Kendi hesabınızdan yeniden başlatın."
+
+#: src/Jobs/Runner.php:187
+msgid "This item stopped the server several times (memory or time limit), so it was skipped. The PHP error log has the details."
+msgstr "Bu öğe sunucuyu birkaç kez durdurdu (bellek ya da süre sınırı), bu yüzden atlandı. Ayrıntılar PHP hata kaydında."
+
+#: src/Plugin.php:82
+msgid "Lingobridge needs WPML Multilingual CMS. Install and set up WPML, then come back here."
+msgstr "Lingobridge için WPML Multilingual CMS gerekir. WPML'i kurup ayarlayın, sonra buraya dönün."
+
+#: src/Providers/Registry.php:98
+msgid "OpenAI-compatible endpoint"
+msgstr "OpenAI uyumlu uç nokta"
+
+#. translators: %s: provider name
+#: src/Providers/Registry.php:153
+#, php-format
+msgid "No API key is set for %s."
+msgstr "%s için API anahtarı ayarlanmamış."
+
+#: src/Rest/MemoryController.php:134
+msgid "Translated text cannot be empty."
+msgstr "Çevrilmiş metin boş olamaz."
+
+#: src/Rest/MemoryController.php:144
+msgid "Keep every tag like <x1/> exactly once and add no new markup."
+msgstr "<x1/> gibi her etiketi tam bir kez bırakın ve yeni biçimlendirme eklemeyin."
+
+#: src/Rest/MemoryController.php:147
+msgid "The entry could not be saved. Please try again."
+msgstr "Kayıt kaydedilemedi. Lütfen yeniden deneyin."
+
+#: src/Rest/MemoryController.php:165
+msgid "The entry could not be deleted. Please try again."
+msgstr "Kayıt silinemedi. Lütfen yeniden deneyin."
+
+#: src/Rest/MemoryController.php:181
+msgid "Translation memory entry not found."
+msgstr "Çeviri belleği kaydı bulunamadı."
+
+#. translators: 1: number of lost markers, 2: number of repeated or unknown markers
+#: src/Text/Masker.php:179
+#, php-format
+msgid "The service lost or changed markup placeholders (missing: %1$d, repeated or unknown: %2$d)."
+msgstr "Servis biçim yer tutucularını kaybetti ya da değiştirdi (eksik: %1$d, yinelenen ya da bilinmeyen: %2$d)."
+
+#: src/Text/Masker.php:186
+msgid "The service added HTML or shortcodes that are not in the original, so the answer was rejected."
+msgstr "Servis orijinalde olmayan HTML ya da kısa kod ekledi, bu yüzden yanıt reddedildi."
+
+#: src/Translation/Pipeline.php:226
+msgid "The text is too long for the answer limit of this model. Choose a model with a larger output limit."
+msgstr "Metin bu modelin yanıt sınırı için çok uzun. Çıktı sınırı daha yüksek bir model seçin."
+
+#: src/Translation/Pipeline.php:227
+msgid "The service returned an unreadable answer."
+msgstr "Servis okunamayan bir yanıt döndürdü."
+
+#: src/Translation/Pipeline.php:249
+msgid "The translation came back empty."
+msgstr "Çeviri boş geldi."
+
+#. translators: %d: number of further errors
+#: src/Translation/PipelineResult.php:66
+#, php-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] "ve %d tane daha"
+msgstr[1] "ve %d tane daha"
+
+#: src/Writer/MediaWriter.php:151
+msgid "WPML Media Translation is not active."
+msgstr "WPML Media Translation etkin değil."
+
+#: src/Writer/MediaWriter.php:155
+#: src/Writer/PostWriter.php:130
+msgid "The source item no longer exists."
+msgstr "Kaynak öğe artık yok."
+
+#: src/Writer/MediaWriter.php:158
+#: src/Writer/PostWriter.php:134
+msgid "This item is itself a translation. Translate its original instead."
+msgstr "Bu öğe zaten bir çeviri. Bunun yerine orijinalini çevirin."
+
+#: src/Writer/MediaWriter.php:162
+msgid "This image has no text to translate."
+msgstr "Bu görselde çevrilecek metin yok."
+
+#: src/Writer/MediaWriter.php:181
+#: src/Writer/MediaWriter.php:194
+msgid "This image already has translated texts. They were kept."
+msgstr "Bu görselin metinleri zaten çevrilmiş. Olduğu gibi bırakıldı."
+
+#: src/Writer/MediaWriter.php:184
+msgid "This image is already translated."
+msgstr "Bu görsel zaten çevrilmiş."
+
+#: src/Writer/MediaWriter.php:186
+msgid "This image is up to date."
+msgstr "Bu görselin çevirisi güncel."
+
+#: src/Writer/MediaWriter.php:188
+#: src/Writer/MediaWriter.php:225
+msgid "The translated texts of this image were edited by hand. They were kept."
+msgstr "Bu görselin çevrilmiş metinleri elle düzenlenmiş. Olduğu gibi bırakıldı."
+
+#: src/Writer/MediaWriter.php:212
+#: assets/js/admin.js:211
+msgid "Image"
+msgstr "Görsel"
+
+#: src/Writer/MediaWriter.php:218
+msgid "WPML could not create the copy of this image for the language."
+msgstr "WPML bu görselin bu dil için kopyasını oluşturamadı."
+
+#: src/Writer/MediaWriter.php:260
+msgid "Texts that were already translated by hand were kept."
+msgstr "Daha önce elle çevrilmiş metinler korundu."
+
+#: src/Writer/MenuWriter.php:55
+msgid "The source menu no longer exists."
+msgstr "Kaynak menü artık yok."
+
+#. translators: %d: number of menu items
+#: src/Writer/MenuWriter.php:64
+#, php-format
+msgid "The menu was kept; %d empty language switcher item was removed from it."
+msgid_plural "The menu was kept; %d empty language switcher items were removed from it."
+msgstr[0] "Menü korundu; içinden %d boş dil seçici öğesi kaldırıldı."
+msgstr[1] "Menü korundu; içinden %d boş dil seçici öğesi kaldırıldı."
+
+#: src/Writer/MenuWriter.php:66
+#: src/Writer/PostWriter.php:419
+#: src/Writer/TermWriter.php:137
+msgid "A translation already exists."
+msgstr "Zaten bir çeviri var."
+
+#: src/Writer/MenuWriter.php:107
+#: assets/js/admin.js:211
+msgid "Menu"
+msgstr "Menü"
+
+#: src/Writer/MenuWriter.php:132
+msgid "The translated menu could not be created."
+msgstr "Çevrilmiş menü oluşturulamadı."
+
+#. translators: %d: number of menu items
+#: src/Writer/MenuWriter.php:200
+#, php-format
+msgid "%d menu item was left out because its page or category has no translation yet."
+msgid_plural "%d menu items were left out because their pages or categories have no translation yet."
+msgstr[0] "%d menü öğesi, sayfası ya da kategorisi henüz çevrilmediği için eklenmedi."
+msgstr[1] "%d menü öğesi, sayfaları ya da kategorileri henüz çevrilmediği için eklenmedi."
+
+#: src/Writer/PostWriter.php:172
+#: assets/js/admin.js:780
+msgid "Content"
+msgstr "İçerik"
+
+#: src/Writer/PostWriter.php:173
+msgid "Block settings"
+msgstr "Blok ayarları"
+
+#: src/Writer/PostWriter.php:223
+msgid "The parent page has no translation yet, so this translation was created without a parent."
+msgstr "Üst sayfanın henüz çevirisi yok, bu yüzden bu çeviri üst sayfa olmadan oluşturuldu."
+
+#: src/Writer/PostWriter.php:233
+msgid "Saved as a draft because your account may not publish this content type."
+msgstr "Hesabınızın bu içerik türünü yayınlama yetkisi olmadığı için taslak olarak kaydedildi."
+
+#: src/Writer/PostWriter.php:289
+msgid "This item has ACF fields, but ACF is not active, so their texts were copied without translation."
+msgstr "Bu öğede ACF alanları var ama ACF etkin değil; metinleri çevrilmeden kopyalandı."
+
+#: src/Writer/PostWriter.php:390
+msgid "A translation made outside this plugin already exists."
+msgstr "Bu eklenti dışında yapılmış bir çeviri zaten var."
+
+#: src/Writer/PostWriter.php:403
+msgid "The translation was edited by hand, so its texts were kept. Its images now point at the images of its language."
+msgstr "Çeviri elle düzenlenmiş, bu yüzden metinleri korundu. Görselleri artık kendi dilindeki görselleri gösteriyor."
+
+#: src/Writer/PostWriter.php:405
+msgid "The translation was edited by hand, so it was kept."
+msgstr "Çeviri elle düzenlenmiş, bu yüzden korundu."
+
+#: src/Writer/PostWriter.php:413
+msgid "The translation is up to date. Its images now point at the images of its language."
+msgstr "Çeviri güncel. Görselleri artık kendi dilindeki görsel kopyalarını gösteriyor."
+
+#: src/Writer/PostWriter.php:415
+msgid "The translation is up to date."
+msgstr "Çeviri güncel."
+
+#. translators: %s: category or tag name
+#: src/Writer/PostWriter.php:471
+#, php-format
+msgid "\"%s\" has no translation and your account may not create it, so it was left out."
+msgstr "\"%s\" çevrilmemiş ve hesabınızın onu oluşturma yetkisi yok, bu yüzden eklenmedi."
+
+#: src/Writer/StringWriter.php:139
+msgid "Yoast SEO: title templates and breadcrumbs"
+msgstr "Yoast SEO: başlık şablonları ve içerik yolu"
+
+#: src/Writer/StringWriter.php:140
+msgid "Yoast SEO: social sharing"
+msgstr "Yoast SEO: sosyal paylaşım"
+
+#: src/Writer/StringWriter.php:141
+msgid "Site title and tagline"
+msgstr "Site başlığı ve slogan"
+
+#: src/Writer/StringWriter.php:142
+#: src/Writer/StringWriter.php:143
+msgid "Widget titles"
+msgstr "Bileşen başlıkları"
+
+#: src/Writer/StringWriter.php:144
+msgid "Product attribute and taxonomy names"
+msgstr "Ürün niteliği ve sınıflandırma adları"
+
+#. translators: %s: ACF field group key
+#: src/Writer/StringWriter.php:151
+#, php-format
+msgid "Field labels: %s"
+msgstr "Alan etiketleri: %s"
+
+#. translators: %s: content type or taxonomy key
+#: src/Writer/StringWriter.php:155
+#, php-format
+msgid "Content type names: %s"
+msgstr "İçerik türü adları: %s"
+
+#: src/Writer/StringWriter.php:158
+msgid "Elementor site settings (tagline)"
+msgstr "Elementor site ayarları (slogan)"
+
+#. translators: %s: form name
+#: src/Writer/StringWriter.php:165
+#, php-format
+msgid "Form: %s"
+msgstr "Form: %s"
+
+#. translators: %s: settings option name
+#: src/Writer/StringWriter.php:169
+#, php-format
+msgid "Shop settings: %s"
+msgstr "Mağaza ayarları: %s"
+
+#. translators: %s: settings option name
+#: src/Writer/StringWriter.php:173
+#, php-format
+msgid "Plugin settings: %s"
+msgstr "Eklenti ayarları: %s"
+
+#: src/Writer/StringWriter.php:266
+msgid "WPML String Translation is not active."
+msgstr "WPML String Translation etkin değil."
+
+#: src/Writer/StringWriter.php:271
+msgid "These site texts no longer exist."
+msgstr "Bu site metinleri artık yok."
+
+#: src/Writer/StringWriter.php:299
+msgid "These site texts are already translated."
+msgstr "Bu site metinleri zaten çevrilmiş."
+
+#: src/Writer/StringWriter.php:299
+#: src/Writer/StringWriter.php:341
+msgid "Nothing to translate in these site texts."
+msgstr "Bu site metinlerinde çevrilecek bir şey yok."
+
+#: src/Writer/StringWriter.php:304
+msgid "Site text"
+msgstr "Site metni"
+
+#. translators: 1: number of texts translated, 2: string group
+#: src/Writer/StringWriter.php:344
+#, php-format
+msgid "%1$d text translated in “%2$s”."
+msgid_plural "%1$d texts translated in “%2$s”."
+msgstr[0] "“%2$s” içinde %1$d metin çevrildi."
+msgstr[1] "“%2$s” içinde %1$d metin çevrildi."
+
+#. translators: %d: number of texts left as they were
+#: src/Writer/StringWriter.php:347
+#, php-format
+msgid "%d existing translation was kept."
+msgid_plural "%d existing translations were kept."
+msgstr[0] "Var olan %d çeviri korundu."
+msgstr[1] "Var olan %d çeviri korundu."
+
+#: src/Writer/TermWriter.php:130
+msgid "The source term no longer exists."
+msgstr "Kaynak terim artık yok."
+
+#: src/Writer/TermWriter.php:160
+msgid "Term"
+msgstr "Terim"
+
+#: views/settings.php:23
+msgid "Translation service"
+msgstr "Çeviri servisi"
+
+#: views/settings.php:24
+msgid "Translation style"
+msgstr "Çeviri üslubu"
+
+#: views/settings.php:25
+msgid "Defaults for new jobs"
+msgstr "Yeni işler için varsayılanlar"
+
+#: views/settings.php:26
+msgid "Plugin language"
+msgstr "Eklenti dili"
+
+#: views/settings.php:27
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#: views/settings.php:44
+msgid "Ollama, LM Studio and similar"
+msgstr "Ollama, LM Studio ve benzerleri"
+
+#: views/settings.php:45
+msgid "Your own server"
+msgstr "Kendi sunucunuz"
+
+#: views/settings.php:46
+msgid "Many models with one key"
+msgstr "Tek anahtarla birçok model"
+
+#: views/settings.php:47
+#: views/settings.php:48
+msgid "Translation engine"
+msgstr "Çeviri motoru"
+
+#: views/settings.php:54
+#: assets/js/admin.js:792
+msgid "Save translations as"
+msgstr "Çevirilerin kayıt biçimi"
+
+#: views/settings.php:56
+#: views/settings.php:92
+#: assets/js/admin.js:793
+msgid "Drafts"
+msgstr "Taslaklar"
+
+#: views/settings.php:56
+#: assets/js/admin.js:793
+msgid "Review first, then publish in one step"
+msgstr "Önce inceleyin, sonra tek adımda yayınlayın"
+
+#: views/settings.php:57
+#: assets/js/admin.js:794
+msgid "Like the original"
+msgstr "Orijinali gibi"
+
+#: views/settings.php:57
+#: assets/js/admin.js:794
+msgid "Published pages go live at once"
+msgstr "Yayındaki sayfalar hemen yayına girer"
+
+#: views/settings.php:58
+#: views/settings.php:89
+#: assets/js/admin.js:795
+msgid "Published"
+msgstr "Yayında"
+
+#: views/settings.php:58
+#: assets/js/admin.js:795
+msgid "Everything goes live at once"
+msgstr "Her şey hemen yayına girer"
+
+#: views/settings.php:64
+#: assets/js/admin.js:797
+msgid "Existing translations"
+msgstr "Mevcut çeviriler"
+
+#: views/settings.php:66
+#: assets/js/admin.js:798
+msgid "Keep them"
+msgstr "Koru"
+
+#: views/settings.php:66
+#: assets/js/admin.js:798
+msgid "Only translate what is missing"
+msgstr "Yalnızca eksikleri çevir"
+
+#: views/settings.php:67
+#: assets/js/admin.js:799
+msgid "Update outdated ones"
+msgstr "Eskiyenleri güncelle"
+
+#: views/settings.php:67
+#: assets/js/admin.js:799
+msgid "Hand-edited pages and menus are kept"
+msgstr "Elle düzenlenen sayfalar ve menüler korunur"
+
+#: views/settings.php:68
+#: assets/js/admin.js:800
+msgid "Translate again"
+msgstr "Yeniden çevir"
+
+#: views/settings.php:68
+#: assets/js/admin.js:800
+msgid "Replaces texts, also edited ones"
+msgstr "Düzenlenenler dahil metinleri değiştirir"
+
+#: views/settings.php:74
+#: assets/js/admin.js:802
+msgid "URL slugs"
+msgstr "URL'ler (slug)"
+
+#: views/settings.php:76
+#: assets/js/admin.js:803
+msgid "Translated slug"
+msgstr "Çevrilmiş"
+
+#: views/settings.php:76
+#: assets/js/admin.js:803
+msgid "From the translated title"
+msgstr "Çevrilmiş başlıktan"
+
+#: views/settings.php:77
+#: assets/js/admin.js:804
+msgid "Translated, Latin letters"
+msgstr "Çevrilmiş, Latin harfli"
+
+#: views/settings.php:77
+#: assets/js/admin.js:804
+msgid "For Russian, Arabic, Chinese…"
+msgstr "Rusça, Arapça, Çince… için"
+
+#: views/settings.php:78
+msgid "English slug"
+msgstr "İngilizce slug"
+
+#: views/settings.php:78
+msgid "English words in the URL for every language, e.g. for Arabic or Russian pages. Existing URLs are kept."
+msgstr "Her dilde adreste İngilizce kelimeler; örneğin Arapça ya da Rusça sayfalar için. Mevcut adresler korunur."
+
+#: views/settings.php:79
+#: assets/js/admin.js:805
+msgid "Original"
+msgstr "Orijinal"
+
+#: views/settings.php:79
+#: assets/js/admin.js:805
+msgid "Keep the slug of the original"
+msgstr "Orijinalin URL'sini koru"
+
+#: views/settings.php:84
+msgid "Let the translator decide"
+msgstr "Çevirmen karar versin"
+
+#: views/settings.php:85
+msgid "Formal"
+msgstr "Resmi"
+
+#: views/settings.php:86
+msgid "Informal"
+msgstr "Samimi"
+
+#: views/settings.php:90
+msgid "Private"
+msgstr "Özel"
+
+#: views/settings.php:91
+msgid "Scheduled"
+msgstr "Zamanlanmış"
+
+#. translators: %s: choice card title.
+#: views/settings.php:122
+#: assets/js/admin.js:626
+#, php-format,js-format
+msgid "More about: %s"
+msgstr "Ayrıntı: %s"
+
+#: views/settings.php:132
+msgid "Connect your translation service and decide how translations should read and be saved."
+msgstr "Çeviri servisinizi bağlayın, çevirilerin üslubunu ve nasıl kaydedileceğini belirleyin."
+
+#: views/settings.php:137
+msgid "Translation memory emptied."
+msgstr "Çeviri belleği boşaltıldı."
+
+#: views/settings.php:141
+msgid "Sections"
+msgstr "Bölümler"
+
+#: views/settings.php:157
+msgid "Your content is sent to the service you choose, with your own API key. Costs are billed by that service."
+msgstr "İçeriğiniz, kendi API anahtarınızla seçtiğiniz servise gönderilir. Ücreti o servis faturalandırır."
+
+#: views/settings.php:161
+msgid "Service"
+msgstr "Servis"
+
+#: views/settings.php:184
+msgid "Endpoint URL (ending in /v1)"
+msgstr "Uç nokta adresi (/v1 ile biten)"
+
+#: views/settings.php:184
+msgid "Server URL"
+msgstr "Sunucu adresi"
+
+#: views/settings.php:191
+msgid "API key"
+msgstr "API anahtarı"
+
+#: views/settings.php:198
+msgid "Model"
+msgstr "Model"
+
+#: views/settings.php:205
+msgid "Privacy policy"
+msgstr "Gizlilik politikası"
+
+#: views/settings.php:207
+msgid "Terms"
+msgstr "Koşullar"
+
+#: views/settings.php:216
+msgid "Test saved connection"
+msgstr "Kayıtlı bağlantıyı test et"
+
+#: views/settings.php:223
+msgid "Local servers"
+msgstr "Yerel sunucular"
+
+#: views/settings.php:224
+msgid "Allow endpoints on this server or the local network (Ollama, LM Studio, self-hosted LibreTranslate)"
+msgstr "Bu sunucudaki ya da yerel ağdaki uç noktalara izin ver (Ollama, LM Studio, kendi LibreTranslate sunucunuz)"
+
+#: views/settings.php:233
+msgid "The more the translator knows about your site, the better the texts."
+msgstr "Çevirmen sitenizi ne kadar iyi tanırsa metinler o kadar iyi olur."
+
+#: views/settings.php:237
+msgid "Site description and translation instructions"
+msgstr "Site tanımı ve çeviri talimatları"
+
+#: views/settings.php:238
+msgid "Example: Industrial dough machines for bakeries; readers are bakery owners and engineers. Formal, technical tone. Translate “hamur kesme makinesi” as “dough divider”. Keep sentences short."
+msgstr "Örnek: Fırınlar için endüstriyel hamur makineleri; okuyucular fırın sahipleri ve mühendisler. Resmî, teknik bir dil. “hamur kesme makinesi” ifadesini “dough divider” olarak çevir. Cümleleri kısa tut."
+
+#. translators: %1$s: current character count, %2$s: character limit.
+#: views/settings.php:242
+#: assets/js/admin.js:1169
+#, php-format,js-format
+msgid "%1$s / %2$s characters"
+msgstr "%1$s / %2$s karakter"
+
+#: views/settings.php:245
+msgid "Sent with every request to AI translation services (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Mistral, Groq, custom endpoint). Describe the site, its readers and tone, and add any rules: preferred terms, things to avoid, style. DeepL uses it only as background, Google Translate and LibreTranslate ignore it. Texts already in the translation memory keep their wording until you translate them again."
+msgstr "Yapay zekâ çeviri servislerine (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Mistral, Groq, özel uç nokta) her istekte gönderilir. Sitenizi, okuyucularını ve üslubunu anlatın; kurallarınızı ekleyin: tercih edilen terimler, kaçınılacak ifadeler, stil. DeepL bunu yalnızca arka plan bilgisi olarak kullanır, Google Translate ve LibreTranslate dikkate almaz. Çeviri belleğindeki metinler, yeniden çevirene kadar eski ifadeleriyle kalır."
+
+#: views/settings.php:248
+msgid "Never translate"
+msgstr "Asla çevirme"
+
+#: views/settings.php:250
+msgid "Brand, product and place names, one per line. They stay exactly as written."
+msgstr "Marka, ürün ve yer adları, her satıra bir tane. Yazıldıkları gibi kalırlar."
+
+#: views/settings.php:254
+msgid "Form of address"
+msgstr "Hitap biçimi"
+
+#: views/settings.php:268
+msgid "You can change these again for every translation."
+msgstr "Bunları her çeviride yeniden değiştirebilirsiniz."
+
+#: views/settings.php:283
+msgid "Which originals"
+msgstr "Hangi orijinaller"
+
+#: views/settings.php:297
+msgid "Language of the Lingobridge screens, menus and messages. It does not change the language of your site or of other plugins."
+msgstr "Lingobridge ekranlarının, menülerinin ve mesajlarının dili. Sitenizin ya da diğer eklentilerin dilini değiştirmez."
+
+#: views/settings.php:301
+msgid "Show Lingobridge in"
+msgstr "Lingobridge'i şu dilde göster"
+
+#: views/settings.php:303
+msgid "Same as WordPress (your profile language)"
+msgstr "WordPress ile aynı (profil diliniz)"
+
+#: views/settings.php:308
+msgid "Applies to every user of this site. Right-to-left languages are shown right to left."
+msgstr "Bu sitedeki tüm kullanıcılar için geçerlidir. Sağdan sola yazılan diller sağdan sola gösterilir."
+
+#: views/settings.php:323
+msgid "Reuse earlier translations of the same text (saves cost)"
+msgstr "Aynı metnin önceki çevirilerini yeniden kullan (maliyeti düşürür)"
+
+#. translators: %s: number of stored segments
+#: views/settings.php:326
+#, php-format
+msgid "%s segments stored."
+msgstr "%s parça kayıtlı."
+
+#: views/settings.php:330
+msgid "Empty the translation memory?"
+msgstr "Çeviri belleği boşaltılsın mı?"
+
+#: views/settings.php:330
+msgid "Translated pages stay. Texts translated again later are sent to your translation service again."
+msgstr "Çevrilmiş sayfalar kalır. Daha sonra yeniden çevrilen metinler çeviri servisinize tekrar gönderilir."
+
+#: views/settings.php:330
+msgid "Empty memory"
+msgstr "Belleği boşalt"
+
+#: views/settings.php:336
+msgid "Debug log"
+msgstr "Hata kaydı"
+
+#: views/settings.php:337
+msgid "Write errors to the PHP error log when WP_DEBUG_LOG is on (no content or keys are logged)"
+msgstr "WP_DEBUG_LOG açıkken hataları PHP hata kaydına yaz (içerik ya da anahtar kaydedilmez)"
+
+#: views/settings.php:344
+msgid "Clean up when uninstalling"
+msgstr "Eklenti silinince temizle"
+
+#: views/settings.php:345
+msgid "Delete settings, keys, jobs and translation memory. Translated pages always stay."
+msgstr "Ayarları, anahtarları, işleri ve çeviri belleğini sil. Çevrilmiş sayfalar her zaman kalır."
+
+#: views/settings.php:353
+msgid "Save changes"
+msgstr "Değişiklikleri kaydet"
+
+#: assets/js/admin.js:94
+#: assets/js/memory.js:55
+msgid "Something went wrong. Please try again."
+msgstr "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+
+#: assets/js/admin.js:158
+#: assets/js/memory.js:144
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#: assets/js/admin.js:177
+msgid "Running"
+msgstr "Çalışıyor"
+
+#: assets/js/admin.js:178
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+#: assets/js/admin.js:179
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#: assets/js/admin.js:180
+msgid "Finished"
+msgstr "Bitti"
+
+#: assets/js/admin.js:181
+#: assets/js/admin.js:1069
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#: assets/js/admin.js:182
+#: assets/js/admin.js:1067
+msgid "Skipped"
+msgstr "Atlandı"
+
+#: assets/js/admin.js:183
+#: assets/js/admin.js:1068
+msgid "Failed"
+msgstr "Başarısız"
+
+#: assets/js/admin.js:211
+msgid "Page/post"
+msgstr "Sayfa/yazı"
+
+#: assets/js/admin.js:211
+msgid "Category/tag"
+msgstr "Kategori/etiket"
+
+#: assets/js/admin.js:211
+#: assets/js/admin.js:787
+#: assets/js/admin.js:842
+msgid "Site texts"
+msgstr "Site metinleri"
+
+#: assets/js/admin.js:251
+msgid "Your site is ready in new languages."
+msgstr "Siteniz yeni dillerde hazır."
+
+#: assets/js/admin.js:252
+msgid "This plugin is free and open source. If it saved you time, you can support its development."
+msgstr "Bu eklenti ücretsiz ve açık kaynaktır. Size zaman kazandırdıysa geliştirilmesine destek olabilirsiniz."
+
+#: assets/js/admin.js:345
+#: assets/js/admin.js:577
+#: assets/js/memory.js:255
+msgid "Try again"
+msgstr "Yeniden dene"
+
+#. translators: %d: number of translations
+#: assets/js/admin.js:360
+#, js-format
+msgid "%d translation published."
+msgid_plural "%d translations published."
+msgstr[0] "%d çeviri yayınlandı."
+msgstr[1] "%d çeviri yayınlandı."
+
+#: assets/js/admin.js:379
+msgid "Progress"
+msgstr "İlerleme"
+
+#: assets/js/admin.js:388
+msgid "translated"
+msgstr "çevrildi"
+
+#: assets/js/admin.js:389
+msgid "skipped"
+msgstr "atlandı"
+
+#: assets/js/admin.js:390
+msgid "failed"
+msgstr "başarısız"
+
+#: assets/js/admin.js:391
+msgid "waiting"
+msgstr "bekliyor"
+
+#. translators: %s: list of languages
+#: assets/js/admin.js:413
+#, js-format
+msgid "Translation into %s"
+msgstr "%s diline çeviri"
+
+#: assets/js/admin.js:414
+#: assets/js/admin.js:1018
+msgid "Trial of one page"
+msgstr "Tek sayfa denemesi"
+
+#. translators: 1: finished items, 2: all items
+#: assets/js/admin.js:416
+#, js-format
+msgid "%1$d of %2$d items"
+msgstr "%2$d öğeden %1$d tanesi"
+
+#: assets/js/admin.js:442
+msgid "Latest problems"
+msgstr "Son sorunlar"
+
+#: assets/js/admin.js:460
+msgid "You can leave this screen; translation continues in the background."
+msgstr "Bu ekrandan ayrılabilirsiniz; çeviri arka planda devam eder."
+
+#. translators: %d: number of failed items
+#: assets/js/admin.js:464
+#, js-format
+msgid "Finished with %d failed item. Nothing was written for failed items; you can try them again."
+msgid_plural "Finished with %d failed items. Nothing was written for failed items; you can try them again."
+msgstr[0] "%d başarısız öğeyle bitti. Başarısız öğeler için hiçbir şey yazılmadı; yeniden deneyebilirsiniz."
+msgstr[1] "%d başarısız öğeyle bitti. Başarısız öğeler için hiçbir şey yazılmadı; yeniden deneyebilirsiniz."
+
+#: assets/js/admin.js:465
+msgid "All done. Review the drafts, then publish them in one step."
+msgstr "Hepsi bitti. Taslakları gözden geçirin, sonra tek adımda yayınlayın."
+
+#: assets/js/admin.js:465
+msgid "Everything was already translated, so nothing had to be done."
+msgstr "Her şey zaten çevrilmişti, yapılacak bir şey kalmadı."
+
+#: assets/js/admin.js:480
+msgid "Pause"
+msgstr "Duraklat"
+
+#: assets/js/admin.js:483
+msgid "Continue"
+msgstr "Devam et"
+
+#: assets/js/admin.js:486
+msgid "Publish all drafts"
+msgstr "Tüm taslakları yayınla"
+
+#: assets/js/admin.js:490
+msgid "Publish all drafts?"
+msgstr "Tüm taslaklar yayınlansın mı?"
+
+#: assets/js/admin.js:491
+msgid "Publish every draft translation from this job whose original is published?"
+msgstr "Bu işteki, orijinali yayında olan tüm taslak çeviriler yayınlansın mı?"
+
+#: assets/js/admin.js:492
+msgid "Publish"
+msgstr "Yayınla"
+
+#: assets/js/admin.js:499
+msgid "Try failed items again"
+msgstr "Başarısız öğeleri yeniden dene"
+
+#: assets/js/admin.js:502
+#: assets/js/admin.js:508
+msgid "Stop"
+msgstr "Durdur"
+
+#: assets/js/admin.js:506
+msgid "Stop this translation?"
+msgstr "Bu çeviri durdurulsun mu?"
+
+#: assets/js/admin.js:507
+msgid "Finished items stay translated. A stopped job cannot be continued; use Pause for a break."
+msgstr "Biten öğeler çevrilmiş kalır. Durdurulan iş sürdürülemez; ara vermek için Duraklat'ı kullanın."
+
+#: assets/js/admin.js:515
+msgid "Open full report"
+msgstr "Tam raporu aç"
+
+#: assets/js/admin.js:518
+msgid "New translation"
+msgstr "Yeni çeviri"
+
+#: assets/js/admin.js:527
+msgid "View"
+msgstr "Görüntüle"
+
+#: assets/js/admin.js:530
+#: assets/js/memory.js:126
+msgid "Edit"
+msgstr "Düzenle"
+
+#: assets/js/admin.js:538
+#: assets/js/admin.js:1066
+msgid "Translated"
+msgstr "Çevrildi"
+
+#: assets/js/admin.js:545
+msgid "Item"
+msgstr "Öğe"
+
+#: assets/js/admin.js:546
+#: assets/js/admin.js:990
+msgid "Language"
+msgstr "Dil"
+
+#: assets/js/admin.js:547
+msgid "Status"
+msgstr "Durum"
+
+#: assets/js/admin.js:548
+msgid "Note"
+msgstr "Not"
+
+#: assets/js/admin.js:549
+msgid "Links"
+msgstr "Bağlantılar"
+
+#: assets/js/admin.js:600
+msgid "optional"
+msgstr "isteğe bağlı"
+
+#: assets/js/admin.js:726
+msgid "Ready"
+msgstr "Hazır"
+
+#: assets/js/admin.js:726
+msgid "Please note"
+msgstr "Dikkat"
+
+#: assets/js/admin.js:726
+msgid "Must be fixed"
+msgstr "Düzeltilmeli"
+
+#: assets/js/admin.js:740
+msgid "Check"
+msgstr "Kontrol"
+
+#: assets/js/admin.js:740
+msgid "Everything needed for a translation is in place."
+msgstr "Çeviri için gereken her şey hazır."
+
+#: assets/js/admin.js:740
+msgid "Something is missing before a translation can start."
+msgstr "Çeviriye başlamadan önce tamamlanması gerekenler var."
+
+#: assets/js/admin.js:746
+msgid "Fix the items marked in red, then reload this page."
+msgstr "Kırmızıyla işaretli maddeleri düzeltin, sonra bu sayfayı yenileyin."
+
+#: assets/js/admin.js:747
+msgid "Check again"
+msgstr "Yeniden kontrol et"
+
+#: assets/js/admin.js:750
+msgid "Open settings"
+msgstr "Ayarları aç"
+
+#: assets/js/admin.js:777
+#: assets/js/admin.js:838
+msgid "Languages"
+msgstr "Diller"
+
+#: assets/js/admin.js:786
+#: assets/js/admin.js:841
+msgid "Menus"
+msgstr "Menüler"
+
+#: assets/js/admin.js:787
+msgid "SEO title templates, breadcrumbs, field labels, widget titles, the tagline, form texts and shop emails (WPML String Translation)"
+msgstr "SEO başlık şablonları, içerik yolu metinleri, alan etiketleri, bileşen başlıkları, slogan, form metinleri ve mağaza e-postaları (WPML String Translation)"
+
+#: assets/js/admin.js:789
+#: assets/js/admin.js:842
+msgid "Images"
+msgstr "Görseller"
+
+#: assets/js/admin.js:789
+msgid "Title, alternative text and caption of the images these pages use (WPML Media Translation)"
+msgstr "Bu sayfalarda kullanılan görsellerin başlığı, alternatif metni ve alt yazısı (WPML Media Translation)"
+
+#: assets/js/admin.js:825
+msgid "Choose"
+msgstr "Seçim"
+
+#. translators: %s: language name
+#: assets/js/admin.js:825
+#, js-format
+msgid "Original language: %s"
+msgstr "Orijinal dil: %s"
+
+#: assets/js/admin.js:839
+msgid "Pages and posts"
+msgstr "Sayfalar ve yazılar"
+
+#: assets/js/admin.js:840
+msgid "Categories and tags"
+msgstr "Kategoriler ve etiketler"
+
+#: assets/js/admin.js:843
+msgid "Characters per language"
+msgstr "Dil başına karakter"
+
+#: assets/js/admin.js:845
+msgid "Characters in total"
+msgstr "Toplam karakter"
+
+#: assets/js/admin.js:847
+msgid "Translate the site"
+msgstr "Siteyi çevir"
+
+#: assets/js/admin.js:901
+msgid "Summary"
+msgstr "Özet"
+
+#: assets/js/admin.js:904
+msgid "Your translation service bills by characters or tokens. An item is written only when every part of it translated correctly."
+msgstr "Çeviri servisiniz karakter ya da token başına ücret alır. Bir öğe, ancak tüm parçaları doğru çevrildiğinde kaydedilir."
+
+#: assets/js/admin.js:917
+#: assets/js/admin.js:987
+msgid "Search a page…"
+msgstr "Sayfa ara…"
+
+#: assets/js/admin.js:918
+msgid "Pages"
+msgstr "Sayfalar"
+
+#: assets/js/admin.js:935
+msgid "No page found. Try another word."
+msgstr "Sayfa bulunamadı. Başka bir kelime deneyin."
+
+#: assets/js/admin.js:950
+msgid "Translate this page now"
+msgstr "Bu sayfayı şimdi çevir"
+
+#: assets/js/admin.js:954
+msgid "Choose a page first."
+msgstr "Önce bir sayfa seçin."
+
+#: assets/js/admin.js:958
+msgid "Translating… this can take a minute."
+msgstr "Çevriliyor… bu bir dakika sürebilir."
+
+#: assets/js/admin.js:964
+msgid "Preview the translation"
+msgstr "Çeviriyi önizle"
+
+#: assets/js/admin.js:967
+msgid "Edit it"
+msgstr "Düzenle"
+
+#: assets/js/admin.js:970
+msgid "The page was translated."
+msgstr "Sayfa çevrildi."
+
+#: assets/js/admin.js:972
+msgid "Skipped."
+msgstr "Atlandı."
+
+#: assets/js/admin.js:976
+msgid "The service is busy; the page will be finished in the background."
+msgstr "Servis meşgul; sayfa arka planda tamamlanacak."
+
+#: assets/js/admin.js:986
+msgid "Try one page"
+msgstr "Tek sayfa dene"
+
+#: assets/js/admin.js:986
+msgid "Translate a single page as a draft to check quality and cost before translating the whole site."
+msgstr "Tüm siteyi çevirmeden önce kaliteyi ve maliyeti görmek için tek bir sayfayı taslak olarak çevirin."
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1023
+#, js-format
+msgid "%d translated"
+msgstr "%d çevrildi"
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1024
+#, js-format
+msgid "%d skipped"
+msgstr "%d atlandı"
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1025
+#, js-format
+msgid "%d failed"
+msgstr "%d başarısız"
+
+#: assets/js/admin.js:1040
+msgid "No translation jobs yet."
+msgstr "Henüz çeviri işi yok."
+
+#: assets/js/admin.js:1041
+msgid "Each translation you start appears here with its progress and a report for every item."
+msgstr "Başlattığınız her çeviri, ilerlemesi ve öğe öğe raporuyla burada görünür."
+
+#: assets/js/admin.js:1056
+msgid "Filter by status"
+msgstr "Duruma göre süz"
+
+#: assets/js/admin.js:1065
+msgid "All"
+msgstr "Tümü"
+
+#: assets/js/admin.js:1080
+msgid "Delete this report"
+msgstr "Bu raporu sil"
+
+#: assets/js/admin.js:1084
+msgid "Delete this report?"
+msgstr "Bu rapor silinsin mi?"
+
+#: assets/js/admin.js:1085
+msgid "Only the report is deleted. Translated pages stay."
+msgstr "Yalnızca rapor silinir. Çevrilmiş sayfalar kalır."
+
+#: assets/js/admin.js:1086
+#: assets/js/memory.js:128
+msgid "Delete"
+msgstr "Sil"
+
+#: assets/js/admin.js:1099
+msgid "All jobs"
+msgstr "Tüm işler"
+
+#: assets/js/admin.js:1118
+msgid "Nothing here."
+msgstr "Burada bir şey yok."
+
+#: assets/js/admin.js:1122
+#: assets/js/memory.js:201
+msgid "Previous"
+msgstr "Önceki"
+
+#. translators: 1: current page, 2: number of pages
+#. translators: 1: current page, 2: number of pages.
+#: assets/js/admin.js:1126
+#: assets/js/memory.js:207
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Sayfa %1$d / %2$d"
+
+#: assets/js/admin.js:1127
+#: assets/js/memory.js:202
+msgid "Next"
+msgstr "Sonraki"
+
+#: assets/js/admin.js:1189
+msgid "You have unsaved changes."
+msgstr "Kaydedilmemiş değişiklikleriniz var."
+
+#: assets/js/admin.js:1195
+msgid "Testing…"
+msgstr "Test ediliyor…"
+
+#: assets/js/admin.js:1197
+msgid "Connection works."
+msgstr "Bağlantı çalışıyor."
+
+#: assets/js/memory.js:73
+msgid "Translation memory entries"
+msgstr "Çeviri belleği kayıtları"
+
+#: assets/js/memory.js:74
+msgid "Translation memory pagination"
+msgstr "Çeviri belleği sayfaları"
+
+#: assets/js/memory.js:75
+msgid "Tags like <x1/> stand for links and formatting: keep them. Changes here are used by later translations; pages that are already translated do not change until you translate them again."
+msgstr "<x1/> gibi etiketler bağlantı ve biçimlendirmenin yerini tutar: bunları silmeyin. Buradaki değişiklikler sonraki çevirilerde kullanılır; çevrilmiş sayfalar siz yeniden çevirene kadar değişmez."
+
+#: assets/js/memory.js:77
+msgid "Search"
+msgstr "Ara"
+
+#: assets/js/memory.js:78
+msgid "Language pair"
+msgstr "Dil çifti"
+
+#: assets/js/memory.js:88
+msgid "All languages"
+msgstr "Tüm diller"
+
+#: assets/js/memory.js:111
+msgid "Source text"
+msgstr "Kaynak metin"
+
+#: assets/js/memory.js:112
+#: assets/js/memory.js:141
+msgid "Translated text"
+msgstr "Çevrilmiş metin"
+
+#: assets/js/memory.js:116
+msgid "Provider:"
+msgstr "Servis:"
+
+#: assets/js/memory.js:117
+msgid "Created:"
+msgstr "Oluşturulma:"
+
+#: assets/js/memory.js:145
+msgid "Save"
+msgstr "Kaydet"
+
+#: assets/js/memory.js:149
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: assets/js/memory.js:154
+msgid "Entry saved."
+msgstr "Kayıt kaydedildi."
+
+#: assets/js/memory.js:171
+msgid "Yes"
+msgstr "Evet"
+
+#: assets/js/memory.js:174
+msgid "Deleting…"
+msgstr "Siliniyor…"
+
+#: assets/js/memory.js:176
+msgid "Entry deleted."
+msgstr "Kayıt silindi."
+
+#: assets/js/memory.js:189
+msgid "No"
+msgstr "Hayır"
+
+#: assets/js/memory.js:190
+msgid "Delete this entry?"
+msgstr "Bu kayıt silinsin mi?"
+
+#. translators: %d: number of entries matching the filters.
+#: assets/js/memory.js:210
+#, js-format
+msgid "%d entries"
+msgstr "%d kayıt"
+
+#: assets/js/memory.js:243
+msgid "No entries found."
+msgstr "Kayıt bulunamadı."

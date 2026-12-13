@@ -1,0 +1,46 @@
+# Throwaway test sites for Lingobridge. The plugin folder is copied into the containers (never mounted),
+# so uninstall tests cannot touch the working copy. See tests/e2e/README.md.
+name: lingobridge-e2e
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: e2e
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 40
+  # Site 1: real WPML, SEO plugins, Elementor, ACF. Browser tests.
+  e2e:
+    image: wordpress:php8.3-apache
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:8095:80"]
+    environment: &env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: e2e
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_MEMORY_LIMIT', '512M' );
+    volumes: ["e2e:/var/www/html"]
+  # Site 2: PHPUnit with the WPML test double (its tests delete all content).
+  unit:
+    image: wordpress:php${UNIT_PHP:-8.1}-apache
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      <<: *env
+      WORDPRESS_DB_NAME: unit
+    volumes: ["unit:/var/www/html"]
+  # Fake OpenAI-compatible service.
+  llm:
+    image: node:22-alpine
+    command: ["node", "/srv/mock-llm.js"]
+    volumes: ["./mock-llm.js:/srv/mock-llm.js:ro"]
+    ports: ["127.0.0.1:8096:8096"]
+volumes:
+  e2e:
+  unit:

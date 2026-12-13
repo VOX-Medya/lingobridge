@@ -1,0 +1,1533 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lingobridge – AI Translator for WPML 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lingobridge\n"
+"Last-Translator: Lingobridge contributors\n"
+"Language-Team: Russian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T01:20:01+00:00\n"
+"PO-Revision-Date: 2026-12-13T11:48:13+00:00\n"
+"Language: ru_RU\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: lingobridge\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: lingobridge.php:3
+msgid "Lingobridge – AI Translator for WPML"
+msgstr "Lingobridge – ИИ-переводчик для WPML"
+
+#. Description of the plugin
+#: lingobridge.php:4
+msgid "Translate a finished WordPress site into new languages in one go: content, Elementor, Gutenberg, ACF, Yoast SEO and All in One SEO fields, slugs, categories and menus. Uses your own WPML installation and your own translation API keys."
+msgstr "Переводите готовый сайт на WordPress на новые языки за один раз: содержимое, Elementor, Gutenberg, ACF, поля Yoast SEO и All in One SEO, ярлыки, рубрики и меню. Использует вашу установку WPML и ваши собственные API-ключи сервисов перевода."
+
+#. Author of the plugin
+#: lingobridge.php:8
+msgid "Mehmet Aksoy"
+msgstr "Mehmet Aksoy"
+
+#: src/Admin/Admin.php:50
+#: src/Admin/Admin.php:172
+msgid "Lingobridge"
+msgstr "Lingobridge"
+
+#: src/Admin/Admin.php:51
+#: src/Admin/Admin.php:128
+#: src/Admin/Admin.php:155
+msgid "Translate site"
+msgstr "Перевести сайт"
+
+#: src/Admin/Admin.php:52
+#: src/Admin/Admin.php:204
+msgid "Translation jobs"
+msgstr "Задания перевода"
+
+#: src/Admin/Admin.php:52
+#: src/Admin/Admin.php:156
+msgid "Jobs & reports"
+msgstr "Задания и отчёты"
+
+#: src/Admin/Admin.php:53
+#: src/Admin/Admin.php:220
+#: views/settings.php:320
+msgid "Translation memory"
+msgstr "Память переводов"
+
+#: src/Admin/Admin.php:54
+#: views/settings.php:132
+msgid "Lingobridge settings"
+msgstr "Настройки Lingobridge"
+
+#: src/Admin/Admin.php:54
+#: src/Admin/Admin.php:158
+msgid "Settings"
+msgstr "Настройки"
+
+#: src/Admin/Admin.php:141
+#: src/Admin/Donation.php:93
+#: src/Admin/Donation.php:119
+#: assets/js/admin.js:255
+msgid "Support the project"
+msgstr "Поддержать проект"
+
+#: src/Admin/Admin.php:157
+msgid "Memory"
+msgstr "Память"
+
+#: src/Admin/Admin.php:191
+#: assets/js/admin.js:1042
+msgid "Translate your site"
+msgstr "Переведите свой сайт"
+
+#: src/Admin/Admin.php:191
+msgid "Choose languages, try one page, then let the whole site translate in the background."
+msgstr "Выберите языки, попробуйте одну страницу, а затем переведите весь сайт в фоновом режиме."
+
+#: src/Admin/Admin.php:193
+#: src/Admin/Admin.php:222
+msgid "This screen needs JavaScript."
+msgstr "Для этого экрана нужен JavaScript."
+
+#: src/Admin/Admin.php:204
+msgid "Follow running translations, check every item and publish finished drafts."
+msgstr "Следите за текущими переводами, проверяйте каждый элемент и публикуйте готовые черновики."
+
+#: src/Admin/Admin.php:220
+msgid "Every text the translation service returned is kept here and reused. Fix a wording once and later translations use it."
+msgstr "Здесь хранится и повторно используется каждый текст, полученный от сервиса перевода. Исправьте формулировку один раз, и последующие переводы будут использовать её."
+
+#: src/Admin/Admin.php:234
+#: assets/js/admin.js:118
+#: assets/js/memory.js:223
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: src/Admin/Admin.php:257
+msgid "You are not allowed to do this."
+msgstr "У вас нет прав для этого действия."
+
+#: src/Admin/Admin.php:273
+msgid "Set in wp-config.php"
+msgstr "Задано в wp-config.php"
+
+#. translators: %s: last characters of the key
+#: src/Admin/Admin.php:277
+#, php-format
+msgid "Saved (%s). Leave empty to keep it."
+msgstr "Сохранён (%s). Оставьте поле пустым, чтобы сохранить ключ."
+
+#. translators: %s: last characters of the key
+#: src/Admin/Admin.php:277
+msgid "Not set"
+msgstr "Не задан"
+
+#. translators: %s: author name
+#: src/Admin/Donation.php:75
+#: assets/js/admin.js:250
+#, php-format,js-format
+msgid "Made by %s"
+msgstr "Автор: %s"
+
+#: src/Admin/Donation.php:107
+#: assets/js/admin.js:246
+msgid "Support Lingobridge"
+msgstr "Поддержите Lingobridge"
+
+#: src/Admin/Donation.php:115
+msgid "This plugin is free and open source."
+msgstr "Этот плагин бесплатный и с открытым исходным кодом."
+
+#: src/Admin/Donation.php:116
+msgid "If it saved you time, you can support its development."
+msgstr "Если он сэкономил вам время, вы можете поддержать его развитие."
+
+#: src/Admin/Donation.php:120
+#: assets/js/admin.js:256
+msgid "Don’t show again"
+msgstr "Больше не показывать"
+
+#: src/Content/Adapters/Cf7Adapter.php:41
+msgid "Form"
+msgstr "Форма"
+
+#: src/Content/Adapters/CustomFieldsAdapter.php:51
+msgid "Custom fields"
+msgstr "Произвольные поля"
+
+#. translators: %s: list of widget names
+#: src/Content/Adapters/ElementorAdapter.php:202
+#, php-format
+msgid "Check the texts of these Elementor widgets, they are not in our list: %s."
+msgstr "Проверьте тексты этих виджетов Elementor, их нет в нашем списке: %s."
+
+#: src/Content/Adapters/WooAdapter.php:40
+msgid "Product details"
+msgstr "Сведения о товаре"
+
+#: src/Content/Adapters/WooAdapter.php:182
+msgid "WooCommerce Multilingual did not create the variations of this product. Open the product in WooCommerce Multilingual to check it."
+msgstr "WooCommerce Multilingual не создал вариации этого товара. Откройте товар в WooCommerce Multilingual, чтобы проверить его."
+
+#: src/Environment.php:31
+msgid "WPML is active"
+msgstr "WPML активен"
+
+#. translators: %s: version
+#: src/Environment.php:31
+#, php-format
+msgid "Version %s"
+msgstr "Версия %s"
+
+#. translators: %s: version
+#: src/Environment.php:32
+msgid "WPML is not set up yet"
+msgstr "WPML ещё не настроен"
+
+#. translators: %s: version
+#: src/Environment.php:32
+msgid "Finish WPML’s own setup wizard first, then come back here."
+msgstr "Сначала пройдите мастер настройки самого WPML, а затем вернитесь сюда."
+
+#: src/Environment.php:36
+msgid "Languages are set up"
+msgstr "Языки настроены"
+
+#: src/Environment.php:37
+msgid "No second language yet"
+msgstr "Второго языка пока нет"
+
+#: src/Environment.php:37
+msgid "Add the languages you want in WPML → Languages first."
+msgstr "Сначала добавьте нужные языки в разделе WPML → Языки."
+
+#: src/Environment.php:39
+msgid "WPML is not active"
+msgstr "WPML не активен"
+
+#: src/Environment.php:39
+msgid "Install and set up WPML Multilingual CMS; this plugin uses it to store the translations."
+msgstr "Установите и настройте WPML Multilingual CMS: этот плагин хранит переводы с его помощью."
+
+#: src/Environment.php:44
+msgid "WPML String Translation is active"
+msgstr "WPML String Translation активен"
+
+#: src/Environment.php:45
+msgid "WPML String Translation is not active"
+msgstr "WPML String Translation не активен"
+
+#: src/Environment.php:45
+msgid "Needed for site texts: SEO title templates, breadcrumbs, field labels, widget titles and the tagline. Pages, posts, SEO, categories and menus work without it."
+msgstr "Нужен для текстов сайта: шаблонов SEO-заголовков, «хлебных крошек», подписей полей, заголовков виджетов и краткого описания сайта. Страницы, записи, SEO, рубрики и меню работают и без него."
+
+#: src/Environment.php:49
+msgid "Yoast SEO and Yoast SEO Multilingual are active"
+msgstr "Yoast SEO и Yoast SEO Multilingual активны"
+
+#: src/Environment.php:50
+msgid "Yoast SEO Multilingual is missing"
+msgstr "Нет Yoast SEO Multilingual"
+
+#: src/Environment.php:50
+msgid "WPML needs this free add-on so Yoast sitemaps, canonical links and hreflang work per language."
+msgstr "WPML нужно это бесплатное дополнение, чтобы карты сайта, канонические ссылки и hreflang в Yoast работали для каждого языка."
+
+#: src/Environment.php:53
+msgid "All in One SEO detected"
+msgstr "Обнаружен All in One SEO"
+
+#: src/Environment.php:53
+msgid "SEO titles, descriptions, keyphrases and social texts will be translated."
+msgstr "Будут переведены SEO-заголовки, описания, ключевые фразы и тексты для соцсетей."
+
+#: src/Environment.php:56
+msgid "Rank Math detected"
+msgstr "Обнаружен Rank Math"
+
+#: src/Environment.php:56
+msgid "SEO titles, descriptions, keywords and social texts will be translated."
+msgstr "Будут переведены SEO-заголовки, описания, ключевые слова и тексты для соцсетей."
+
+#: src/Environment.php:59
+msgid "Elementor detected"
+msgstr "Обнаружен Elementor"
+
+#: src/Environment.php:59
+msgid "Widget texts and templates will be translated; page settings are copied."
+msgstr "Тексты виджетов и шаблоны будут переведены, настройки страниц — скопированы."
+
+#. translators: %s: provider
+#: src/Environment.php:67
+#, php-format
+msgid "%s has no API key"
+msgstr "Для %s не задан API-ключ"
+
+#. translators: %s: provider
+#: src/Environment.php:67
+msgid "Add your key on the Settings page."
+msgstr "Добавьте ключ на странице настроек."
+
+#. translators: %s: provider
+#: src/Environment.php:70
+#, php-format
+msgid "Translating with %s"
+msgstr "Перевод через %s"
+
+#: src/Environment.php:75
+msgid "WP-Cron is turned off"
+msgstr "WP-Cron отключён"
+
+#: src/Environment.php:75
+msgid "Translation runs while the progress screen is open, or when your server cron calls wp-cron.php."
+msgstr "Перевод выполняется, пока открыт экран прогресса или когда cron вашего сервера вызывает wp-cron.php."
+
+#: src/Environment.php:77
+msgid "Background processing is available"
+msgstr "Фоновая обработка доступна"
+
+#: src/Jobs/JobService.php:92
+msgid "WPML is not active."
+msgstr "WPML не активен."
+
+#: src/Jobs/JobService.php:96
+#: assets/js/admin.js:851
+msgid "Choose at least one language."
+msgstr "Выберите хотя бы один язык."
+
+#: src/Jobs/JobService.php:104
+msgid "There is nothing to translate in the chosen content types."
+msgstr "В выбранных типах содержимого нечего переводить."
+
+#: src/Jobs/JobService.php:108
+msgid "The job could not be saved."
+msgstr "Не удалось сохранить задание."
+
+#: src/Jobs/JobService.php:128
+msgid "Choose a page or post that WPML translates."
+msgstr "Выберите страницу или запись, которую переводит WPML."
+
+#: src/Jobs/JobService.php:131
+#: src/Jobs/Runner.php:198
+#: src/Jobs/Runner.php:204
+#: src/Jobs/Runner.php:210
+#: src/Jobs/Runner.php:216
+#: src/Jobs/Runner.php:222
+#: src/Writer/MediaWriter.php:168
+#: src/Writer/MediaWriter.php:221
+#: src/Writer/PostWriter.php:144
+msgid "You are not allowed to edit this item."
+msgstr "У вас нет прав на редактирование этого элемента."
+
+#: src/Jobs/JobService.php:135
+msgid "Choose a target language."
+msgstr "Выберите целевой язык."
+
+#: src/Jobs/JobService.php:172
+#: src/Rest/Controller.php:270
+msgid "Job not found."
+msgstr "Задание не найдено."
+
+#: src/Jobs/JobService.php:190
+msgid "This job was stopped. Start a new translation instead; finished items are kept."
+msgstr "Это задание остановлено. Вместо него начните новый перевод; готовые элементы сохранятся."
+
+#: src/Jobs/JobService.php:206
+msgid "Unknown action."
+msgstr "Неизвестное действие."
+
+#: src/Jobs/Runner.php:113
+msgid "The user who started this translation can no longer translate. Start it again from your account."
+msgstr "Пользователь, который начал этот перевод, больше не может переводить. Запустите перевод заново из своей учётной записи."
+
+#: src/Jobs/Runner.php:187
+msgid "This item stopped the server several times (memory or time limit), so it was skipped. The PHP error log has the details."
+msgstr "Этот элемент несколько раз останавливал сервер (лимит памяти или времени), поэтому он пропущен. Подробности — в журнале ошибок PHP."
+
+#: src/Plugin.php:82
+msgid "Lingobridge needs WPML Multilingual CMS. Install and set up WPML, then come back here."
+msgstr "Для Lingobridge нужен WPML Multilingual CMS. Установите и настройте WPML, а затем вернитесь сюда."
+
+#: src/Providers/Registry.php:98
+msgid "OpenAI-compatible endpoint"
+msgstr "OpenAI-совместимый адрес"
+
+#. translators: %s: provider name
+#: src/Providers/Registry.php:153
+#, php-format
+msgid "No API key is set for %s."
+msgstr "Для %s не задан API-ключ."
+
+#: src/Rest/MemoryController.php:134
+msgid "Translated text cannot be empty."
+msgstr "Переведённый текст не может быть пустым."
+
+#: src/Rest/MemoryController.php:144
+msgid "Keep every tag like <x1/> exactly once and add no new markup."
+msgstr "Сохраните каждый тег вида <x1/> ровно один раз и не добавляйте новую разметку."
+
+#: src/Rest/MemoryController.php:147
+msgid "The entry could not be saved. Please try again."
+msgstr "Не удалось сохранить запись. Попробуйте ещё раз."
+
+#: src/Rest/MemoryController.php:165
+msgid "The entry could not be deleted. Please try again."
+msgstr "Не удалось удалить запись. Попробуйте ещё раз."
+
+#: src/Rest/MemoryController.php:181
+msgid "Translation memory entry not found."
+msgstr "Запись памяти переводов не найдена."
+
+#. translators: 1: number of lost markers, 2: number of repeated or unknown markers
+#: src/Text/Masker.php:179
+#, php-format
+msgid "The service lost or changed markup placeholders (missing: %1$d, repeated or unknown: %2$d)."
+msgstr "Сервис потерял или изменил метки разметки (потеряно: %1$d, повторяющихся или неизвестных: %2$d)."
+
+#: src/Text/Masker.php:186
+msgid "The service added HTML or shortcodes that are not in the original, so the answer was rejected."
+msgstr "Сервис добавил HTML или шорткоды, которых нет в оригинале, поэтому ответ отклонён."
+
+#: src/Translation/Pipeline.php:226
+msgid "The text is too long for the answer limit of this model. Choose a model with a larger output limit."
+msgstr "Текст слишком длинный для лимита ответа этой модели. Выберите модель с большим лимитом вывода."
+
+#: src/Translation/Pipeline.php:227
+msgid "The service returned an unreadable answer."
+msgstr "Сервис вернул нечитаемый ответ."
+
+#: src/Translation/Pipeline.php:249
+msgid "The translation came back empty."
+msgstr "Перевод пришёл пустым."
+
+#. translators: %d: number of further errors
+#: src/Translation/PipelineResult.php:66
+#, php-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] "и ещё %d"
+msgstr[1] "и ещё %d"
+msgstr[2] "и ещё %d"
+
+#: src/Writer/MediaWriter.php:151
+msgid "WPML Media Translation is not active."
+msgstr "WPML Media Translation не активен."
+
+#: src/Writer/MediaWriter.php:155
+#: src/Writer/PostWriter.php:130
+msgid "The source item no longer exists."
+msgstr "Исходный элемент больше не существует."
+
+#: src/Writer/MediaWriter.php:158
+#: src/Writer/PostWriter.php:134
+msgid "This item is itself a translation. Translate its original instead."
+msgstr "Этот элемент сам является переводом. Переведите вместо него оригинал."
+
+#: src/Writer/MediaWriter.php:162
+msgid "This image has no text to translate."
+msgstr "В этом изображении нет текста для перевода."
+
+#: src/Writer/MediaWriter.php:181
+#: src/Writer/MediaWriter.php:194
+msgid "This image already has translated texts. They were kept."
+msgstr "У этого изображения уже есть переведённые тексты. Они сохранены."
+
+#: src/Writer/MediaWriter.php:184
+msgid "This image is already translated."
+msgstr "Это изображение уже переведено."
+
+#: src/Writer/MediaWriter.php:186
+msgid "This image is up to date."
+msgstr "Перевод этого изображения актуален."
+
+#: src/Writer/MediaWriter.php:188
+#: src/Writer/MediaWriter.php:225
+msgid "The translated texts of this image were edited by hand. They were kept."
+msgstr "Переведённые тексты этого изображения были изменены вручную. Они сохранены."
+
+#: src/Writer/MediaWriter.php:212
+#: assets/js/admin.js:211
+msgid "Image"
+msgstr "Изображение"
+
+#: src/Writer/MediaWriter.php:218
+msgid "WPML could not create the copy of this image for the language."
+msgstr "WPML не удалось создать копию этого изображения для языка."
+
+#: src/Writer/MediaWriter.php:260
+msgid "Texts that were already translated by hand were kept."
+msgstr "Тексты, уже переведённые вручную, сохранены."
+
+#: src/Writer/MenuWriter.php:55
+msgid "The source menu no longer exists."
+msgstr "Исходное меню больше не существует."
+
+#. translators: %d: number of menu items
+#: src/Writer/MenuWriter.php:64
+#, php-format
+msgid "The menu was kept; %d empty language switcher item was removed from it."
+msgid_plural "The menu was kept; %d empty language switcher items were removed from it."
+msgstr[0] "Меню сохранено; из него удалён %d пустой пункт переключателя языков."
+msgstr[1] "Меню сохранено; из него удалены %d пустых пункта переключателя языков."
+msgstr[2] "Меню сохранено; из него удалено %d пустых пунктов переключателя языков."
+
+#: src/Writer/MenuWriter.php:66
+#: src/Writer/PostWriter.php:419
+#: src/Writer/TermWriter.php:137
+msgid "A translation already exists."
+msgstr "Перевод уже существует."
+
+#: src/Writer/MenuWriter.php:107
+#: assets/js/admin.js:211
+msgid "Menu"
+msgstr "Меню"
+
+#: src/Writer/MenuWriter.php:132
+msgid "The translated menu could not be created."
+msgstr "Не удалось создать переведённое меню."
+
+#. translators: %d: number of menu items
+#: src/Writer/MenuWriter.php:200
+#, php-format
+msgid "%d menu item was left out because its page or category has no translation yet."
+msgid_plural "%d menu items were left out because their pages or categories have no translation yet."
+msgstr[0] "%d пункт меню пропущен, так как его страница или рубрика ещё не переведена."
+msgstr[1] "%d пункта меню пропущены, так как их страницы или рубрики ещё не переведены."
+msgstr[2] "%d пунктов меню пропущено, так как их страницы или рубрики ещё не переведены."
+
+#: src/Writer/PostWriter.php:172
+#: assets/js/admin.js:780
+msgid "Content"
+msgstr "Содержимое"
+
+#: src/Writer/PostWriter.php:173
+msgid "Block settings"
+msgstr "Настройки блоков"
+
+#: src/Writer/PostWriter.php:223
+msgid "The parent page has no translation yet, so this translation was created without a parent."
+msgstr "Родительская страница ещё не переведена, поэтому этот перевод создан без родителя."
+
+#: src/Writer/PostWriter.php:233
+msgid "Saved as a draft because your account may not publish this content type."
+msgstr "Сохранено как черновик, так как ваша учётная запись не может публиковать этот тип содержимого."
+
+#: src/Writer/PostWriter.php:289
+msgid "This item has ACF fields, but ACF is not active, so their texts were copied without translation."
+msgstr "У этого элемента есть поля ACF, но ACF не активен, поэтому их тексты скопированы без перевода."
+
+#: src/Writer/PostWriter.php:390
+msgid "A translation made outside this plugin already exists."
+msgstr "Перевод, созданный не этим плагином, уже существует."
+
+#: src/Writer/PostWriter.php:403
+msgid "The translation was edited by hand, so its texts were kept. Its images now point at the images of its language."
+msgstr "Перевод был изменён вручную, поэтому его тексты сохранены. Его изображения теперь указывают на изображения его языка."
+
+#: src/Writer/PostWriter.php:405
+msgid "The translation was edited by hand, so it was kept."
+msgstr "Перевод был изменён вручную, поэтому он сохранён."
+
+#: src/Writer/PostWriter.php:413
+msgid "The translation is up to date. Its images now point at the images of its language."
+msgstr "Перевод актуален. Его изображения теперь указывают на изображения его языка."
+
+#: src/Writer/PostWriter.php:415
+msgid "The translation is up to date."
+msgstr "Перевод актуален."
+
+#. translators: %s: category or tag name
+#: src/Writer/PostWriter.php:471
+#, php-format
+msgid "\"%s\" has no translation and your account may not create it, so it was left out."
+msgstr "У «%s» нет перевода, а ваша учётная запись не может его создать, поэтому элемент пропущен."
+
+#: src/Writer/StringWriter.php:139
+msgid "Yoast SEO: title templates and breadcrumbs"
+msgstr "Yoast SEO: шаблоны заголовков и «хлебные крошки»"
+
+#: src/Writer/StringWriter.php:140
+msgid "Yoast SEO: social sharing"
+msgstr "Yoast SEO: публикация в соцсетях"
+
+#: src/Writer/StringWriter.php:141
+msgid "Site title and tagline"
+msgstr "Название и краткое описание сайта"
+
+#: src/Writer/StringWriter.php:142
+#: src/Writer/StringWriter.php:143
+msgid "Widget titles"
+msgstr "Заголовки виджетов"
+
+#: src/Writer/StringWriter.php:144
+msgid "Product attribute and taxonomy names"
+msgstr "Названия атрибутов и таксономий товаров"
+
+#. translators: %s: ACF field group key
+#: src/Writer/StringWriter.php:151
+#, php-format
+msgid "Field labels: %s"
+msgstr "Подписи полей: %s"
+
+#. translators: %s: content type or taxonomy key
+#: src/Writer/StringWriter.php:155
+#, php-format
+msgid "Content type names: %s"
+msgstr "Названия типов содержимого: %s"
+
+#: src/Writer/StringWriter.php:158
+msgid "Elementor site settings (tagline)"
+msgstr "Настройки сайта Elementor (краткое описание)"
+
+#. translators: %s: form name
+#: src/Writer/StringWriter.php:165
+#, php-format
+msgid "Form: %s"
+msgstr "Форма: %s"
+
+#. translators: %s: settings option name
+#: src/Writer/StringWriter.php:169
+#, php-format
+msgid "Shop settings: %s"
+msgstr "Настройки магазина: %s"
+
+#. translators: %s: settings option name
+#: src/Writer/StringWriter.php:173
+#, php-format
+msgid "Plugin settings: %s"
+msgstr "Настройки плагина: %s"
+
+#: src/Writer/StringWriter.php:266
+msgid "WPML String Translation is not active."
+msgstr "WPML String Translation не активен."
+
+#: src/Writer/StringWriter.php:271
+msgid "These site texts no longer exist."
+msgstr "Этих текстов сайта больше не существует."
+
+#: src/Writer/StringWriter.php:299
+msgid "These site texts are already translated."
+msgstr "Эти тексты сайта уже переведены."
+
+#: src/Writer/StringWriter.php:299
+#: src/Writer/StringWriter.php:341
+msgid "Nothing to translate in these site texts."
+msgstr "В этих текстах сайта нечего переводить."
+
+#: src/Writer/StringWriter.php:304
+msgid "Site text"
+msgstr "Текст сайта"
+
+#. translators: 1: number of texts translated, 2: string group
+#: src/Writer/StringWriter.php:344
+#, php-format
+msgid "%1$d text translated in “%2$s”."
+msgid_plural "%1$d texts translated in “%2$s”."
+msgstr[0] "%1$d текст переведён в группе «%2$s»."
+msgstr[1] "%1$d текста переведено в группе «%2$s»."
+msgstr[2] "%1$d текстов переведено в группе «%2$s»."
+
+#. translators: %d: number of texts left as they were
+#: src/Writer/StringWriter.php:347
+#, php-format
+msgid "%d existing translation was kept."
+msgid_plural "%d existing translations were kept."
+msgstr[0] "Сохранён %d существующий перевод."
+msgstr[1] "Сохранено %d существующих перевода."
+msgstr[2] "Сохранено %d существующих переводов."
+
+#: src/Writer/TermWriter.php:130
+msgid "The source term no longer exists."
+msgstr "Исходный термин больше не существует."
+
+#: src/Writer/TermWriter.php:160
+msgid "Term"
+msgstr "Термин"
+
+#: views/settings.php:23
+msgid "Translation service"
+msgstr "Сервис перевода"
+
+#: views/settings.php:24
+msgid "Translation style"
+msgstr "Стиль перевода"
+
+#: views/settings.php:25
+msgid "Defaults for new jobs"
+msgstr "По умолчанию для новых заданий"
+
+#: views/settings.php:26
+msgid "Plugin language"
+msgstr "Язык плагина"
+
+#: views/settings.php:27
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#: views/settings.php:44
+msgid "Ollama, LM Studio and similar"
+msgstr "Ollama, LM Studio и подобные"
+
+#: views/settings.php:45
+msgid "Your own server"
+msgstr "Ваш собственный сервер"
+
+#: views/settings.php:46
+msgid "Many models with one key"
+msgstr "Много моделей с одним ключом"
+
+#: views/settings.php:47
+#: views/settings.php:48
+msgid "Translation engine"
+msgstr "Система перевода"
+
+#: views/settings.php:54
+#: assets/js/admin.js:792
+msgid "Save translations as"
+msgstr "Сохранять переводы как"
+
+#: views/settings.php:56
+#: views/settings.php:92
+#: assets/js/admin.js:793
+msgid "Drafts"
+msgstr "Черновики"
+
+#: views/settings.php:56
+#: assets/js/admin.js:793
+msgid "Review first, then publish in one step"
+msgstr "Сначала проверка, затем публикация в один шаг"
+
+#: views/settings.php:57
+#: assets/js/admin.js:794
+msgid "Like the original"
+msgstr "Как оригинал"
+
+#: views/settings.php:57
+#: assets/js/admin.js:794
+msgid "Published pages go live at once"
+msgstr "Опубликованные страницы сразу появляются на сайте"
+
+#: views/settings.php:58
+#: views/settings.php:89
+#: assets/js/admin.js:795
+msgid "Published"
+msgstr "Опубликованные"
+
+#: views/settings.php:58
+#: assets/js/admin.js:795
+msgid "Everything goes live at once"
+msgstr "Всё сразу появляется на сайте"
+
+#: views/settings.php:64
+#: assets/js/admin.js:797
+msgid "Existing translations"
+msgstr "Существующие переводы"
+
+#: views/settings.php:66
+#: assets/js/admin.js:798
+msgid "Keep them"
+msgstr "Оставить как есть"
+
+#: views/settings.php:66
+#: assets/js/admin.js:798
+msgid "Only translate what is missing"
+msgstr "Переводить только недостающее"
+
+#: views/settings.php:67
+#: assets/js/admin.js:799
+msgid "Update outdated ones"
+msgstr "Обновить устаревшие"
+
+#: views/settings.php:67
+#: assets/js/admin.js:799
+msgid "Hand-edited pages and menus are kept"
+msgstr "Страницы и меню, изменённые вручную, сохраняются"
+
+#: views/settings.php:68
+#: assets/js/admin.js:800
+msgid "Translate again"
+msgstr "Перевести заново"
+
+#: views/settings.php:68
+#: assets/js/admin.js:800
+msgid "Replaces texts, also edited ones"
+msgstr "Заменяет тексты, в том числе изменённые"
+
+#: views/settings.php:74
+#: assets/js/admin.js:802
+msgid "URL slugs"
+msgstr "Ярлыки URL"
+
+#: views/settings.php:76
+#: assets/js/admin.js:803
+msgid "Translated slug"
+msgstr "Переведённый ярлык"
+
+#: views/settings.php:76
+#: assets/js/admin.js:803
+msgid "From the translated title"
+msgstr "Из переведённого заголовка"
+
+#: views/settings.php:77
+#: assets/js/admin.js:804
+msgid "Translated, Latin letters"
+msgstr "Переведённый, латиницей"
+
+#: views/settings.php:77
+#: assets/js/admin.js:804
+msgid "For Russian, Arabic, Chinese…"
+msgstr "Для русского, арабского, китайского…"
+
+#: views/settings.php:78
+msgid "English slug"
+msgstr "Английский ярлык"
+
+#: views/settings.php:78
+msgid "English words in the URL for every language, e.g. for Arabic or Russian pages. Existing URLs are kept."
+msgstr "Английские слова в URL для всех языков, например для арабских или русских страниц. Существующие URL сохраняются."
+
+#: views/settings.php:79
+#: assets/js/admin.js:805
+msgid "Original"
+msgstr "Оригинал"
+
+#: views/settings.php:79
+#: assets/js/admin.js:805
+msgid "Keep the slug of the original"
+msgstr "Оставить ярлык оригинала"
+
+#: views/settings.php:84
+msgid "Let the translator decide"
+msgstr "На усмотрение переводчика"
+
+#: views/settings.php:85
+msgid "Formal"
+msgstr "На «вы»"
+
+#: views/settings.php:86
+msgid "Informal"
+msgstr "На «ты»"
+
+#: views/settings.php:90
+msgid "Private"
+msgstr "Личные"
+
+#: views/settings.php:91
+msgid "Scheduled"
+msgstr "Запланированные"
+
+#. translators: %s: choice card title.
+#: views/settings.php:122
+#: assets/js/admin.js:626
+#, php-format,js-format
+msgid "More about: %s"
+msgstr "Подробнее: %s"
+
+#: views/settings.php:132
+msgid "Connect your translation service and decide how translations should read and be saved."
+msgstr "Подключите сервис перевода и решите, как переводы должны звучать и сохраняться."
+
+#: views/settings.php:137
+msgid "Translation memory emptied."
+msgstr "Память переводов очищена."
+
+#: views/settings.php:141
+msgid "Sections"
+msgstr "Разделы"
+
+#: views/settings.php:157
+msgid "Your content is sent to the service you choose, with your own API key. Costs are billed by that service."
+msgstr "Ваше содержимое отправляется выбранному вами сервису с вашим собственным API-ключом. Оплата взимается этим сервисом."
+
+#: views/settings.php:161
+msgid "Service"
+msgstr "Сервис"
+
+#: views/settings.php:184
+msgid "Endpoint URL (ending in /v1)"
+msgstr "URL адреса (оканчивается на /v1)"
+
+#: views/settings.php:184
+msgid "Server URL"
+msgstr "URL сервера"
+
+#: views/settings.php:191
+msgid "API key"
+msgstr "API-ключ"
+
+#: views/settings.php:198
+msgid "Model"
+msgstr "Модель"
+
+#: views/settings.php:205
+msgid "Privacy policy"
+msgstr "Политика конфиденциальности"
+
+#: views/settings.php:207
+msgid "Terms"
+msgstr "Условия"
+
+#: views/settings.php:216
+msgid "Test saved connection"
+msgstr "Проверить сохранённое подключение"
+
+#: views/settings.php:223
+msgid "Local servers"
+msgstr "Локальные серверы"
+
+#: views/settings.php:224
+msgid "Allow endpoints on this server or the local network (Ollama, LM Studio, self-hosted LibreTranslate)"
+msgstr "Разрешить адреса на этом сервере или в локальной сети (Ollama, LM Studio, собственный LibreTranslate)"
+
+#: views/settings.php:233
+msgid "The more the translator knows about your site, the better the texts."
+msgstr "Чем больше переводчик знает о вашем сайте, тем лучше тексты."
+
+#: views/settings.php:237
+msgid "Site description and translation instructions"
+msgstr "Описание сайта и указания для перевода"
+
+#: views/settings.php:238
+msgid "Example: Industrial dough machines for bakeries; readers are bakery owners and engineers. Formal, technical tone. Translate “hamur kesme makinesi” as “dough divider”. Keep sentences short."
+msgstr "Пример: промышленные машины для обработки теста для пекарен; читатели — владельцы пекарен и инженеры. Официальный, технический тон. Переводите «hamur kesme makinesi» как «тестоделитель». Пишите короткими предложениями."
+
+#. translators: %1$s: current character count, %2$s: character limit.
+#: views/settings.php:242
+#: assets/js/admin.js:1169
+#, php-format,js-format
+msgid "%1$s / %2$s characters"
+msgstr "%1$s / %2$s символов"
+
+#: views/settings.php:245
+msgid "Sent with every request to AI translation services (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Mistral, Groq, custom endpoint). Describe the site, its readers and tone, and add any rules: preferred terms, things to avoid, style. DeepL uses it only as background, Google Translate and LibreTranslate ignore it. Texts already in the translation memory keep their wording until you translate them again."
+msgstr "Отправляется с каждым запросом к ИИ-сервисам перевода (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Mistral, Groq, свой адрес). Опишите сайт, его читателей и тон, добавьте правила: предпочтительные термины, чего избегать, стиль. DeepL использует это только как контекст, Google Translate и LibreTranslate это игнорируют. Тексты, уже сохранённые в памяти переводов, сохраняют свою формулировку, пока вы не переведёте их заново."
+
+#: views/settings.php:248
+msgid "Never translate"
+msgstr "Не переводить"
+
+#: views/settings.php:250
+msgid "Brand, product and place names, one per line. They stay exactly as written."
+msgstr "Названия брендов, продуктов и мест, по одному в строке. Они остаются точно в таком виде."
+
+#: views/settings.php:254
+msgid "Form of address"
+msgstr "Обращение"
+
+#: views/settings.php:268
+msgid "You can change these again for every translation."
+msgstr "Эти параметры можно снова изменить для каждого перевода."
+
+#: views/settings.php:283
+msgid "Which originals"
+msgstr "Какие оригиналы"
+
+#: views/settings.php:297
+msgid "Language of the Lingobridge screens, menus and messages. It does not change the language of your site or of other plugins."
+msgstr "Язык экранов, меню и сообщений Lingobridge. Он не меняет язык вашего сайта и других плагинов."
+
+#: views/settings.php:301
+msgid "Show Lingobridge in"
+msgstr "Показывать Lingobridge на языке"
+
+#: views/settings.php:303
+msgid "Same as WordPress (your profile language)"
+msgstr "Как в WordPress (язык вашего профиля)"
+
+#: views/settings.php:308
+msgid "Applies to every user of this site. Right-to-left languages are shown right to left."
+msgstr "Применяется ко всем пользователям этого сайта. Языки с письмом справа налево отображаются справа налево."
+
+#: views/settings.php:323
+msgid "Reuse earlier translations of the same text (saves cost)"
+msgstr "Повторно использовать прежние переводы того же текста (экономит расходы)"
+
+#. translators: %s: number of stored segments
+#: views/settings.php:326
+#, php-format
+msgid "%s segments stored."
+msgstr "Сохранено сегментов: %s."
+
+#: views/settings.php:330
+msgid "Empty the translation memory?"
+msgstr "Очистить память переводов?"
+
+#: views/settings.php:330
+msgid "Translated pages stay. Texts translated again later are sent to your translation service again."
+msgstr "Переведённые страницы останутся. Тексты, которые вы позже переведёте снова, будут заново отправлены вашему сервису перевода."
+
+#: views/settings.php:330
+msgid "Empty memory"
+msgstr "Очистить память"
+
+#: views/settings.php:336
+msgid "Debug log"
+msgstr "Журнал отладки"
+
+#: views/settings.php:337
+msgid "Write errors to the PHP error log when WP_DEBUG_LOG is on (no content or keys are logged)"
+msgstr "Записывать ошибки в журнал ошибок PHP, когда включён WP_DEBUG_LOG (содержимое и ключи не записываются)"
+
+#: views/settings.php:344
+msgid "Clean up when uninstalling"
+msgstr "Очистка при удалении"
+
+#: views/settings.php:345
+msgid "Delete settings, keys, jobs and translation memory. Translated pages always stay."
+msgstr "Удалить настройки, ключи, задания и память переводов. Переведённые страницы всегда остаются."
+
+#: views/settings.php:353
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+#: assets/js/admin.js:94
+#: assets/js/memory.js:55
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+#: assets/js/admin.js:158
+#: assets/js/memory.js:144
+msgid "Cancel"
+msgstr "Отмена"
+
+#: assets/js/admin.js:177
+msgid "Running"
+msgstr "Выполняется"
+
+#: assets/js/admin.js:178
+msgid "Paused"
+msgstr "Приостановлено"
+
+#: assets/js/admin.js:179
+msgid "Stopped"
+msgstr "Остановлено"
+
+#: assets/js/admin.js:180
+msgid "Finished"
+msgstr "Завершено"
+
+#: assets/js/admin.js:181
+#: assets/js/admin.js:1069
+msgid "Waiting"
+msgstr "В очереди"
+
+#: assets/js/admin.js:182
+#: assets/js/admin.js:1067
+msgid "Skipped"
+msgstr "Пропущено"
+
+#: assets/js/admin.js:183
+#: assets/js/admin.js:1068
+msgid "Failed"
+msgstr "Ошибка"
+
+#: assets/js/admin.js:211
+msgid "Page/post"
+msgstr "Страница/запись"
+
+#: assets/js/admin.js:211
+msgid "Category/tag"
+msgstr "Рубрика/метка"
+
+#: assets/js/admin.js:211
+#: assets/js/admin.js:787
+#: assets/js/admin.js:842
+msgid "Site texts"
+msgstr "Тексты сайта"
+
+#: assets/js/admin.js:251
+msgid "Your site is ready in new languages."
+msgstr "Ваш сайт готов на новых языках."
+
+#: assets/js/admin.js:252
+msgid "This plugin is free and open source. If it saved you time, you can support its development."
+msgstr "Этот плагин бесплатный и с открытым исходным кодом. Если он сэкономил вам время, вы можете поддержать его развитие."
+
+#: assets/js/admin.js:345
+#: assets/js/admin.js:577
+#: assets/js/memory.js:255
+msgid "Try again"
+msgstr "Попробовать снова"
+
+#. translators: %d: number of translations
+#: assets/js/admin.js:360
+#, js-format
+msgid "%d translation published."
+msgid_plural "%d translations published."
+msgstr[0] "Опубликован %d перевод."
+msgstr[1] "Опубликовано %d перевода."
+msgstr[2] "Опубликовано %d переводов."
+
+#: assets/js/admin.js:379
+msgid "Progress"
+msgstr "Прогресс"
+
+#: assets/js/admin.js:388
+msgid "translated"
+msgstr "переведено"
+
+#: assets/js/admin.js:389
+msgid "skipped"
+msgstr "пропущено"
+
+#: assets/js/admin.js:390
+msgid "failed"
+msgstr "с ошибкой"
+
+#: assets/js/admin.js:391
+msgid "waiting"
+msgstr "в очереди"
+
+#. translators: %s: list of languages
+#: assets/js/admin.js:413
+#, js-format
+msgid "Translation into %s"
+msgstr "Перевод на: %s"
+
+#: assets/js/admin.js:414
+#: assets/js/admin.js:1018
+msgid "Trial of one page"
+msgstr "Пробный перевод одной страницы"
+
+#. translators: 1: finished items, 2: all items
+#: assets/js/admin.js:416
+#, js-format
+msgid "%1$d of %2$d items"
+msgstr "Элементов: %1$d из %2$d"
+
+#: assets/js/admin.js:442
+msgid "Latest problems"
+msgstr "Последние проблемы"
+
+#: assets/js/admin.js:460
+msgid "You can leave this screen; translation continues in the background."
+msgstr "Можно покинуть этот экран: перевод продолжится в фоновом режиме."
+
+#. translators: %d: number of failed items
+#: assets/js/admin.js:464
+#, js-format
+msgid "Finished with %d failed item. Nothing was written for failed items; you can try them again."
+msgid_plural "Finished with %d failed items. Nothing was written for failed items; you can try them again."
+msgstr[0] "Готово, но %d элемент не удалось перевести. Для неудавшихся элементов ничего не записано; их можно попробовать снова."
+msgstr[1] "Готово, но %d элемента не удалось перевести. Для неудавшихся элементов ничего не записано; их можно попробовать снова."
+msgstr[2] "Готово, но %d элементов не удалось перевести. Для неудавшихся элементов ничего не записано; их можно попробовать снова."
+
+#: assets/js/admin.js:465
+msgid "All done. Review the drafts, then publish them in one step."
+msgstr "Всё готово. Проверьте черновики и опубликуйте их в один шаг."
+
+#: assets/js/admin.js:465
+msgid "Everything was already translated, so nothing had to be done."
+msgstr "Всё уже было переведено, поэтому делать ничего не пришлось."
+
+#: assets/js/admin.js:480
+msgid "Pause"
+msgstr "Пауза"
+
+#: assets/js/admin.js:483
+msgid "Continue"
+msgstr "Продолжить"
+
+#: assets/js/admin.js:486
+msgid "Publish all drafts"
+msgstr "Опубликовать все черновики"
+
+#: assets/js/admin.js:490
+msgid "Publish all drafts?"
+msgstr "Опубликовать все черновики?"
+
+#: assets/js/admin.js:491
+msgid "Publish every draft translation from this job whose original is published?"
+msgstr "Опубликовать все черновые переводы из этого задания, оригинал которых опубликован?"
+
+#: assets/js/admin.js:492
+msgid "Publish"
+msgstr "Опубликовать"
+
+#: assets/js/admin.js:499
+msgid "Try failed items again"
+msgstr "Повторить неудавшиеся"
+
+#: assets/js/admin.js:502
+#: assets/js/admin.js:508
+msgid "Stop"
+msgstr "Остановить"
+
+#: assets/js/admin.js:506
+msgid "Stop this translation?"
+msgstr "Остановить этот перевод?"
+
+#: assets/js/admin.js:507
+msgid "Finished items stay translated. A stopped job cannot be continued; use Pause for a break."
+msgstr "Готовые элементы останутся переведёнными. Остановленное задание нельзя продолжить; для перерыва используйте паузу."
+
+#: assets/js/admin.js:515
+msgid "Open full report"
+msgstr "Открыть полный отчёт"
+
+#: assets/js/admin.js:518
+msgid "New translation"
+msgstr "Новый перевод"
+
+#: assets/js/admin.js:527
+msgid "View"
+msgstr "Просмотреть"
+
+#: assets/js/admin.js:530
+#: assets/js/memory.js:126
+msgid "Edit"
+msgstr "Изменить"
+
+#: assets/js/admin.js:538
+#: assets/js/admin.js:1066
+msgid "Translated"
+msgstr "Переведено"
+
+#: assets/js/admin.js:545
+msgid "Item"
+msgstr "Элемент"
+
+#: assets/js/admin.js:546
+#: assets/js/admin.js:990
+msgid "Language"
+msgstr "Язык"
+
+#: assets/js/admin.js:547
+msgid "Status"
+msgstr "Статус"
+
+#: assets/js/admin.js:548
+msgid "Note"
+msgstr "Примечание"
+
+#: assets/js/admin.js:549
+msgid "Links"
+msgstr "Ссылки"
+
+#: assets/js/admin.js:600
+msgid "optional"
+msgstr "необязательно"
+
+#: assets/js/admin.js:726
+msgid "Ready"
+msgstr "Готово"
+
+#: assets/js/admin.js:726
+msgid "Please note"
+msgstr "Обратите внимание"
+
+#: assets/js/admin.js:726
+msgid "Must be fixed"
+msgstr "Нужно исправить"
+
+#: assets/js/admin.js:740
+msgid "Check"
+msgstr "Проверка"
+
+#: assets/js/admin.js:740
+msgid "Everything needed for a translation is in place."
+msgstr "Всё необходимое для перевода на месте."
+
+#: assets/js/admin.js:740
+msgid "Something is missing before a translation can start."
+msgstr "Чего-то не хватает, чтобы начать перевод."
+
+#: assets/js/admin.js:746
+msgid "Fix the items marked in red, then reload this page."
+msgstr "Исправьте пункты, отмеченные красным, затем перезагрузите эту страницу."
+
+#: assets/js/admin.js:747
+msgid "Check again"
+msgstr "Проверить снова"
+
+#: assets/js/admin.js:750
+msgid "Open settings"
+msgstr "Открыть настройки"
+
+#: assets/js/admin.js:777
+#: assets/js/admin.js:838
+msgid "Languages"
+msgstr "Языки"
+
+#: assets/js/admin.js:786
+#: assets/js/admin.js:841
+msgid "Menus"
+msgstr "Меню"
+
+#: assets/js/admin.js:787
+msgid "SEO title templates, breadcrumbs, field labels, widget titles, the tagline, form texts and shop emails (WPML String Translation)"
+msgstr "Шаблоны SEO-заголовков, «хлебные крошки», подписи полей, заголовки виджетов, краткое описание сайта, тексты форм и письма магазина (WPML String Translation)"
+
+#: assets/js/admin.js:789
+#: assets/js/admin.js:842
+msgid "Images"
+msgstr "Изображения"
+
+#: assets/js/admin.js:789
+msgid "Title, alternative text and caption of the images these pages use (WPML Media Translation)"
+msgstr "Заголовок, альтернативный текст и подпись изображений, используемых на этих страницах (WPML Media Translation)"
+
+#: assets/js/admin.js:825
+msgid "Choose"
+msgstr "Выбор"
+
+#. translators: %s: language name
+#: assets/js/admin.js:825
+#, js-format
+msgid "Original language: %s"
+msgstr "Язык оригинала: %s"
+
+#: assets/js/admin.js:839
+msgid "Pages and posts"
+msgstr "Страницы и записи"
+
+#: assets/js/admin.js:840
+msgid "Categories and tags"
+msgstr "Рубрики и метки"
+
+#: assets/js/admin.js:843
+msgid "Characters per language"
+msgstr "Символов на язык"
+
+#: assets/js/admin.js:845
+msgid "Characters in total"
+msgstr "Всего символов"
+
+#: assets/js/admin.js:847
+msgid "Translate the site"
+msgstr "Перевести сайт"
+
+#: assets/js/admin.js:901
+msgid "Summary"
+msgstr "Итого"
+
+#: assets/js/admin.js:904
+msgid "Your translation service bills by characters or tokens. An item is written only when every part of it translated correctly."
+msgstr "Ваш сервис перевода выставляет счёт за символы или токены. Элемент записывается, только когда все его части переведены правильно."
+
+#: assets/js/admin.js:917
+#: assets/js/admin.js:987
+msgid "Search a page…"
+msgstr "Найти страницу…"
+
+#: assets/js/admin.js:918
+msgid "Pages"
+msgstr "Страницы"
+
+#: assets/js/admin.js:935
+msgid "No page found. Try another word."
+msgstr "Страница не найдена. Попробуйте другое слово."
+
+#: assets/js/admin.js:950
+msgid "Translate this page now"
+msgstr "Перевести эту страницу сейчас"
+
+#: assets/js/admin.js:954
+msgid "Choose a page first."
+msgstr "Сначала выберите страницу."
+
+#: assets/js/admin.js:958
+msgid "Translating… this can take a minute."
+msgstr "Перевод… это может занять минуту."
+
+#: assets/js/admin.js:964
+msgid "Preview the translation"
+msgstr "Предпросмотр перевода"
+
+#: assets/js/admin.js:967
+msgid "Edit it"
+msgstr "Изменить его"
+
+#: assets/js/admin.js:970
+msgid "The page was translated."
+msgstr "Страница переведена."
+
+#: assets/js/admin.js:972
+msgid "Skipped."
+msgstr "Пропущено."
+
+#: assets/js/admin.js:976
+msgid "The service is busy; the page will be finished in the background."
+msgstr "Сервис занят; перевод страницы завершится в фоновом режиме."
+
+#: assets/js/admin.js:986
+msgid "Try one page"
+msgstr "Попробовать на одной странице"
+
+#: assets/js/admin.js:986
+msgid "Translate a single page as a draft to check quality and cost before translating the whole site."
+msgstr "Переведите одну страницу как черновик, чтобы проверить качество и стоимость, прежде чем переводить весь сайт."
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1023
+#, js-format
+msgid "%d translated"
+msgstr "Переведено: %d"
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1024
+#, js-format
+msgid "%d skipped"
+msgstr "Пропущено: %d"
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1025
+#, js-format
+msgid "%d failed"
+msgstr "С ошибкой: %d"
+
+#: assets/js/admin.js:1040
+msgid "No translation jobs yet."
+msgstr "Заданий перевода пока нет."
+
+#: assets/js/admin.js:1041
+msgid "Each translation you start appears here with its progress and a report for every item."
+msgstr "Каждый начатый вами перевод появляется здесь с прогрессом и отчётом по каждому элементу."
+
+#: assets/js/admin.js:1056
+msgid "Filter by status"
+msgstr "Фильтр по статусу"
+
+#: assets/js/admin.js:1065
+msgid "All"
+msgstr "Все"
+
+#: assets/js/admin.js:1080
+msgid "Delete this report"
+msgstr "Удалить этот отчёт"
+
+#: assets/js/admin.js:1084
+msgid "Delete this report?"
+msgstr "Удалить этот отчёт?"
+
+#: assets/js/admin.js:1085
+msgid "Only the report is deleted. Translated pages stay."
+msgstr "Удаляется только отчёт. Переведённые страницы останутся."
+
+#: assets/js/admin.js:1086
+#: assets/js/memory.js:128
+msgid "Delete"
+msgstr "Удалить"
+
+#: assets/js/admin.js:1099
+msgid "All jobs"
+msgstr "Все задания"
+
+#: assets/js/admin.js:1118
+msgid "Nothing here."
+msgstr "Здесь ничего нет."
+
+#: assets/js/admin.js:1122
+#: assets/js/memory.js:201
+msgid "Previous"
+msgstr "Назад"
+
+#. translators: 1: current page, 2: number of pages
+#. translators: 1: current page, 2: number of pages.
+#: assets/js/admin.js:1126
+#: assets/js/memory.js:207
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Страница %1$d из %2$d"
+
+#: assets/js/admin.js:1127
+#: assets/js/memory.js:202
+msgid "Next"
+msgstr "Далее"
+
+#: assets/js/admin.js:1189
+msgid "You have unsaved changes."
+msgstr "У вас есть несохранённые изменения."
+
+#: assets/js/admin.js:1195
+msgid "Testing…"
+msgstr "Проверка…"
+
+#: assets/js/admin.js:1197
+msgid "Connection works."
+msgstr "Подключение работает."
+
+#: assets/js/memory.js:73
+msgid "Translation memory entries"
+msgstr "Записи памяти переводов"
+
+#: assets/js/memory.js:74
+msgid "Translation memory pagination"
+msgstr "Постраничная навигация памяти переводов"
+
+#: assets/js/memory.js:75
+msgid "Tags like <x1/> stand for links and formatting: keep them. Changes here are used by later translations; pages that are already translated do not change until you translate them again."
+msgstr "Теги вида <x1/> обозначают ссылки и форматирование: сохраняйте их. Изменения здесь используются в последующих переводах; уже переведённые страницы не меняются, пока вы не переведёте их заново."
+
+#: assets/js/memory.js:77
+msgid "Search"
+msgstr "Поиск"
+
+#: assets/js/memory.js:78
+msgid "Language pair"
+msgstr "Языковая пара"
+
+#: assets/js/memory.js:88
+msgid "All languages"
+msgstr "Все языки"
+
+#: assets/js/memory.js:111
+msgid "Source text"
+msgstr "Исходный текст"
+
+#: assets/js/memory.js:112
+#: assets/js/memory.js:141
+msgid "Translated text"
+msgstr "Переведённый текст"
+
+#: assets/js/memory.js:116
+msgid "Provider:"
+msgstr "Сервис:"
+
+#: assets/js/memory.js:117
+msgid "Created:"
+msgstr "Создано:"
+
+#: assets/js/memory.js:145
+msgid "Save"
+msgstr "Сохранить"
+
+#: assets/js/memory.js:149
+msgid "Saving…"
+msgstr "Сохранение…"
+
+#: assets/js/memory.js:154
+msgid "Entry saved."
+msgstr "Запись сохранена."
+
+#: assets/js/memory.js:171
+msgid "Yes"
+msgstr "Да"
+
+#: assets/js/memory.js:174
+msgid "Deleting…"
+msgstr "Удаление…"
+
+#: assets/js/memory.js:176
+msgid "Entry deleted."
+msgstr "Запись удалена."
+
+#: assets/js/memory.js:189
+msgid "No"
+msgstr "Нет"
+
+#: assets/js/memory.js:190
+msgid "Delete this entry?"
+msgstr "Удалить эту запись?"
+
+#. translators: %d: number of entries matching the filters.
+#: assets/js/memory.js:210
+#, js-format
+msgid "%d entries"
+msgstr "Записей: %d"
+
+#: assets/js/memory.js:243
+msgid "No entries found."
+msgstr "Записи не найдены."

@@ -1,0 +1,1526 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lingobridge – AI Translator for WPML 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lingobridge\n"
+"Last-Translator: Lingobridge contributors\n"
+"Language-Team: Spanish (Spain)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T01:20:01+00:00\n"
+"PO-Revision-Date: 2026-12-13T11:48:13+00:00\n"
+"Language: es_ES\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: lingobridge\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: lingobridge.php:3
+msgid "Lingobridge – AI Translator for WPML"
+msgstr "Lingobridge – Traductor con IA para WPML"
+
+#. Description of the plugin
+#: lingobridge.php:4
+msgid "Translate a finished WordPress site into new languages in one go: content, Elementor, Gutenberg, ACF, Yoast SEO and All in One SEO fields, slugs, categories and menus. Uses your own WPML installation and your own translation API keys."
+msgstr "Traduce un sitio de WordPress terminado a nuevos idiomas de una sola vez: contenido, Elementor, Gutenberg, campos de ACF, Yoast SEO y All in One SEO, slugs, categorías y menús. Usa tu propia instalación de WPML y tus propias claves de API de traducción."
+
+#. Author of the plugin
+#: lingobridge.php:8
+msgid "Mehmet Aksoy"
+msgstr "Mehmet Aksoy"
+
+#: src/Admin/Admin.php:50
+#: src/Admin/Admin.php:172
+msgid "Lingobridge"
+msgstr "Lingobridge"
+
+#: src/Admin/Admin.php:51
+#: src/Admin/Admin.php:128
+#: src/Admin/Admin.php:155
+msgid "Translate site"
+msgstr "Traducir sitio"
+
+#: src/Admin/Admin.php:52
+#: src/Admin/Admin.php:204
+msgid "Translation jobs"
+msgstr "Trabajos de traducción"
+
+#: src/Admin/Admin.php:52
+#: src/Admin/Admin.php:156
+msgid "Jobs & reports"
+msgstr "Trabajos e informes"
+
+#: src/Admin/Admin.php:53
+#: src/Admin/Admin.php:220
+#: views/settings.php:320
+msgid "Translation memory"
+msgstr "Memoria de traducción"
+
+#: src/Admin/Admin.php:54
+#: views/settings.php:132
+msgid "Lingobridge settings"
+msgstr "Ajustes de Lingobridge"
+
+#: src/Admin/Admin.php:54
+#: src/Admin/Admin.php:158
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/Admin/Admin.php:141
+#: src/Admin/Donation.php:93
+#: src/Admin/Donation.php:119
+#: assets/js/admin.js:255
+msgid "Support the project"
+msgstr "Apoya el proyecto"
+
+#: src/Admin/Admin.php:157
+msgid "Memory"
+msgstr "Memoria"
+
+#: src/Admin/Admin.php:191
+#: assets/js/admin.js:1042
+msgid "Translate your site"
+msgstr "Traduce tu sitio"
+
+#: src/Admin/Admin.php:191
+msgid "Choose languages, try one page, then let the whole site translate in the background."
+msgstr "Elige los idiomas, prueba con una página y deja que todo el sitio se traduzca en segundo plano."
+
+#: src/Admin/Admin.php:193
+#: src/Admin/Admin.php:222
+msgid "This screen needs JavaScript."
+msgstr "Esta pantalla necesita JavaScript."
+
+#: src/Admin/Admin.php:204
+msgid "Follow running translations, check every item and publish finished drafts."
+msgstr "Sigue las traducciones en curso, revisa cada elemento y publica los borradores terminados."
+
+#: src/Admin/Admin.php:220
+msgid "Every text the translation service returned is kept here and reused. Fix a wording once and later translations use it."
+msgstr "Aquí se guarda y reutiliza cada texto que ha devuelto el servicio de traducción. Corrige una expresión una vez y las traducciones posteriores la usarán."
+
+#: src/Admin/Admin.php:234
+#: assets/js/admin.js:118
+#: assets/js/memory.js:223
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: src/Admin/Admin.php:257
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: src/Admin/Admin.php:273
+msgid "Set in wp-config.php"
+msgstr "Definida en wp-config.php"
+
+#. translators: %s: last characters of the key
+#: src/Admin/Admin.php:277
+#, php-format
+msgid "Saved (%s). Leave empty to keep it."
+msgstr "Guardada (%s). Déjalo vacío para conservarla."
+
+#. translators: %s: last characters of the key
+#: src/Admin/Admin.php:277
+msgid "Not set"
+msgstr "Sin definir"
+
+#. translators: %s: author name
+#: src/Admin/Donation.php:75
+#: assets/js/admin.js:250
+#, php-format,js-format
+msgid "Made by %s"
+msgstr "Creado por %s"
+
+#: src/Admin/Donation.php:107
+#: assets/js/admin.js:246
+msgid "Support Lingobridge"
+msgstr "Apoya Lingobridge"
+
+#: src/Admin/Donation.php:115
+msgid "This plugin is free and open source."
+msgstr "Este plugin es libre y de código abierto."
+
+#: src/Admin/Donation.php:116
+msgid "If it saved you time, you can support its development."
+msgstr "Si te ha ahorrado tiempo, puedes apoyar su desarrollo."
+
+#: src/Admin/Donation.php:120
+#: assets/js/admin.js:256
+msgid "Don’t show again"
+msgstr "No volver a mostrar"
+
+#: src/Content/Adapters/Cf7Adapter.php:41
+msgid "Form"
+msgstr "Formulario"
+
+#: src/Content/Adapters/CustomFieldsAdapter.php:51
+msgid "Custom fields"
+msgstr "Campos personalizados"
+
+#. translators: %s: list of widget names
+#: src/Content/Adapters/ElementorAdapter.php:202
+#, php-format
+msgid "Check the texts of these Elementor widgets, they are not in our list: %s."
+msgstr "Revisa los textos de estos widgets de Elementor, no están en nuestra lista: %s."
+
+#: src/Content/Adapters/WooAdapter.php:40
+msgid "Product details"
+msgstr "Detalles del producto"
+
+#: src/Content/Adapters/WooAdapter.php:182
+msgid "WooCommerce Multilingual did not create the variations of this product. Open the product in WooCommerce Multilingual to check it."
+msgstr "WooCommerce Multilingual no ha creado las variaciones de este producto. Abre el producto en WooCommerce Multilingual para revisarlo."
+
+#: src/Environment.php:31
+msgid "WPML is active"
+msgstr "WPML está activo"
+
+#. translators: %s: version
+#: src/Environment.php:31
+#, php-format
+msgid "Version %s"
+msgstr "Versión %s"
+
+#. translators: %s: version
+#: src/Environment.php:32
+msgid "WPML is not set up yet"
+msgstr "WPML aún no está configurado"
+
+#. translators: %s: version
+#: src/Environment.php:32
+msgid "Finish WPML’s own setup wizard first, then come back here."
+msgstr "Completa primero el asistente de configuración de WPML y luego vuelve aquí."
+
+#: src/Environment.php:36
+msgid "Languages are set up"
+msgstr "Los idiomas están configurados"
+
+#: src/Environment.php:37
+msgid "No second language yet"
+msgstr "Aún no hay un segundo idioma"
+
+#: src/Environment.php:37
+msgid "Add the languages you want in WPML → Languages first."
+msgstr "Primero añade los idiomas que quieras en WPML → Idiomas."
+
+#: src/Environment.php:39
+msgid "WPML is not active"
+msgstr "WPML no está activo"
+
+#: src/Environment.php:39
+msgid "Install and set up WPML Multilingual CMS; this plugin uses it to store the translations."
+msgstr "Instala y configura WPML Multilingual CMS; este plugin lo usa para guardar las traducciones."
+
+#: src/Environment.php:44
+msgid "WPML String Translation is active"
+msgstr "WPML String Translation está activo"
+
+#: src/Environment.php:45
+msgid "WPML String Translation is not active"
+msgstr "WPML String Translation no está activo"
+
+#: src/Environment.php:45
+msgid "Needed for site texts: SEO title templates, breadcrumbs, field labels, widget titles and the tagline. Pages, posts, SEO, categories and menus work without it."
+msgstr "Necesario para los textos del sitio: plantillas de títulos SEO, migas de pan, etiquetas de campos, títulos de widgets y la descripción corta. Las páginas, entradas, el SEO, las categorías y los menús funcionan sin él."
+
+#: src/Environment.php:49
+msgid "Yoast SEO and Yoast SEO Multilingual are active"
+msgstr "Yoast SEO y Yoast SEO Multilingual están activos"
+
+#: src/Environment.php:50
+msgid "Yoast SEO Multilingual is missing"
+msgstr "Falta Yoast SEO Multilingual"
+
+#: src/Environment.php:50
+msgid "WPML needs this free add-on so Yoast sitemaps, canonical links and hreflang work per language."
+msgstr "WPML necesita este complemento gratuito para que los mapas del sitio, los enlaces canónicos y hreflang de Yoast funcionen en cada idioma."
+
+#: src/Environment.php:53
+msgid "All in One SEO detected"
+msgstr "All in One SEO detectado"
+
+#: src/Environment.php:53
+msgid "SEO titles, descriptions, keyphrases and social texts will be translated."
+msgstr "Se traducirán los títulos SEO, las descripciones, las frases clave y los textos para redes sociales."
+
+#: src/Environment.php:56
+msgid "Rank Math detected"
+msgstr "Rank Math detectado"
+
+#: src/Environment.php:56
+msgid "SEO titles, descriptions, keywords and social texts will be translated."
+msgstr "Se traducirán los títulos SEO, las descripciones, las palabras clave y los textos para redes sociales."
+
+#: src/Environment.php:59
+msgid "Elementor detected"
+msgstr "Elementor detectado"
+
+#: src/Environment.php:59
+msgid "Widget texts and templates will be translated; page settings are copied."
+msgstr "Se traducirán los textos de los widgets y las plantillas; los ajustes de página se copian."
+
+#. translators: %s: provider
+#: src/Environment.php:67
+#, php-format
+msgid "%s has no API key"
+msgstr "%s no tiene clave de API"
+
+#. translators: %s: provider
+#: src/Environment.php:67
+msgid "Add your key on the Settings page."
+msgstr "Añade tu clave en la página de ajustes."
+
+#. translators: %s: provider
+#: src/Environment.php:70
+#, php-format
+msgid "Translating with %s"
+msgstr "Traduciendo con %s"
+
+#: src/Environment.php:75
+msgid "WP-Cron is turned off"
+msgstr "WP-Cron está desactivado"
+
+#: src/Environment.php:75
+msgid "Translation runs while the progress screen is open, or when your server cron calls wp-cron.php."
+msgstr "La traducción avanza mientras la pantalla de progreso está abierta o cuando el cron de tu servidor llama a wp-cron.php."
+
+#: src/Environment.php:77
+msgid "Background processing is available"
+msgstr "El procesamiento en segundo plano está disponible"
+
+#: src/Jobs/JobService.php:92
+msgid "WPML is not active."
+msgstr "WPML no está activo."
+
+#: src/Jobs/JobService.php:96
+#: assets/js/admin.js:851
+msgid "Choose at least one language."
+msgstr "Elige al menos un idioma."
+
+#: src/Jobs/JobService.php:104
+msgid "There is nothing to translate in the chosen content types."
+msgstr "No hay nada que traducir en los tipos de contenido elegidos."
+
+#: src/Jobs/JobService.php:108
+msgid "The job could not be saved."
+msgstr "No se ha podido guardar el trabajo."
+
+#: src/Jobs/JobService.php:128
+msgid "Choose a page or post that WPML translates."
+msgstr "Elige una página o entrada que WPML traduzca."
+
+#: src/Jobs/JobService.php:131
+#: src/Jobs/Runner.php:198
+#: src/Jobs/Runner.php:204
+#: src/Jobs/Runner.php:210
+#: src/Jobs/Runner.php:216
+#: src/Jobs/Runner.php:222
+#: src/Writer/MediaWriter.php:168
+#: src/Writer/MediaWriter.php:221
+#: src/Writer/PostWriter.php:144
+msgid "You are not allowed to edit this item."
+msgstr "No tienes permiso para editar este elemento."
+
+#: src/Jobs/JobService.php:135
+msgid "Choose a target language."
+msgstr "Elige un idioma de destino."
+
+#: src/Jobs/JobService.php:172
+#: src/Rest/Controller.php:270
+msgid "Job not found."
+msgstr "No se ha encontrado el trabajo."
+
+#: src/Jobs/JobService.php:190
+msgid "This job was stopped. Start a new translation instead; finished items are kept."
+msgstr "Este trabajo se ha detenido. Empieza una nueva traducción; los elementos terminados se conservan."
+
+#: src/Jobs/JobService.php:206
+msgid "Unknown action."
+msgstr "Acción desconocida."
+
+#: src/Jobs/Runner.php:113
+msgid "The user who started this translation can no longer translate. Start it again from your account."
+msgstr "El usuario que inició esta traducción ya no puede traducir. Vuelve a iniciarla desde tu cuenta."
+
+#: src/Jobs/Runner.php:187
+msgid "This item stopped the server several times (memory or time limit), so it was skipped. The PHP error log has the details."
+msgstr "Este elemento ha detenido el servidor varias veces (límite de memoria o de tiempo), así que se ha omitido. El registro de errores de PHP tiene los detalles."
+
+#: src/Plugin.php:82
+msgid "Lingobridge needs WPML Multilingual CMS. Install and set up WPML, then come back here."
+msgstr "Lingobridge necesita WPML Multilingual CMS. Instala y configura WPML y luego vuelve aquí."
+
+#: src/Providers/Registry.php:98
+msgid "OpenAI-compatible endpoint"
+msgstr "Endpoint compatible con OpenAI"
+
+#. translators: %s: provider name
+#: src/Providers/Registry.php:153
+#, php-format
+msgid "No API key is set for %s."
+msgstr "No hay ninguna clave de API definida para %s."
+
+#: src/Rest/MemoryController.php:134
+msgid "Translated text cannot be empty."
+msgstr "El texto traducido no puede estar vacío."
+
+#: src/Rest/MemoryController.php:144
+msgid "Keep every tag like <x1/> exactly once and add no new markup."
+msgstr "Conserva cada etiqueta como <x1/> exactamente una vez y no añadas código nuevo."
+
+#: src/Rest/MemoryController.php:147
+msgid "The entry could not be saved. Please try again."
+msgstr "No se ha podido guardar el registro. Inténtalo de nuevo."
+
+#: src/Rest/MemoryController.php:165
+msgid "The entry could not be deleted. Please try again."
+msgstr "No se ha podido borrar el registro. Inténtalo de nuevo."
+
+#: src/Rest/MemoryController.php:181
+msgid "Translation memory entry not found."
+msgstr "No se ha encontrado el registro de la memoria de traducción."
+
+#. translators: 1: number of lost markers, 2: number of repeated or unknown markers
+#: src/Text/Masker.php:179
+#, php-format
+msgid "The service lost or changed markup placeholders (missing: %1$d, repeated or unknown: %2$d)."
+msgstr "El servicio ha perdido o modificado marcadores de código (faltan: %1$d, repetidos o desconocidos: %2$d)."
+
+#: src/Text/Masker.php:186
+msgid "The service added HTML or shortcodes that are not in the original, so the answer was rejected."
+msgstr "El servicio ha añadido HTML o shortcodes que no están en el original, así que se ha rechazado la respuesta."
+
+#: src/Translation/Pipeline.php:226
+msgid "The text is too long for the answer limit of this model. Choose a model with a larger output limit."
+msgstr "El texto es demasiado largo para el límite de respuesta de este modelo. Elige un modelo con un límite de salida mayor."
+
+#: src/Translation/Pipeline.php:227
+msgid "The service returned an unreadable answer."
+msgstr "El servicio ha devuelto una respuesta ilegible."
+
+#: src/Translation/Pipeline.php:249
+msgid "The translation came back empty."
+msgstr "La traducción ha llegado vacía."
+
+#. translators: %d: number of further errors
+#: src/Translation/PipelineResult.php:66
+#, php-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] "y %d más"
+msgstr[1] "y %d más"
+
+#: src/Writer/MediaWriter.php:151
+msgid "WPML Media Translation is not active."
+msgstr "WPML Media Translation no está activo."
+
+#: src/Writer/MediaWriter.php:155
+#: src/Writer/PostWriter.php:130
+msgid "The source item no longer exists."
+msgstr "El elemento original ya no existe."
+
+#: src/Writer/MediaWriter.php:158
+#: src/Writer/PostWriter.php:134
+msgid "This item is itself a translation. Translate its original instead."
+msgstr "Este elemento ya es una traducción. Traduce su original."
+
+#: src/Writer/MediaWriter.php:162
+msgid "This image has no text to translate."
+msgstr "Esta imagen no tiene texto que traducir."
+
+#: src/Writer/MediaWriter.php:181
+#: src/Writer/MediaWriter.php:194
+msgid "This image already has translated texts. They were kept."
+msgstr "Esta imagen ya tiene textos traducidos. Se han conservado."
+
+#: src/Writer/MediaWriter.php:184
+msgid "This image is already translated."
+msgstr "Esta imagen ya está traducida."
+
+#: src/Writer/MediaWriter.php:186
+msgid "This image is up to date."
+msgstr "Esta imagen está actualizada."
+
+#: src/Writer/MediaWriter.php:188
+#: src/Writer/MediaWriter.php:225
+msgid "The translated texts of this image were edited by hand. They were kept."
+msgstr "Los textos traducidos de esta imagen se editaron a mano. Se han conservado."
+
+#: src/Writer/MediaWriter.php:212
+#: assets/js/admin.js:211
+msgid "Image"
+msgstr "Imagen"
+
+#: src/Writer/MediaWriter.php:218
+msgid "WPML could not create the copy of this image for the language."
+msgstr "WPML no ha podido crear la copia de esta imagen para el idioma."
+
+#: src/Writer/MediaWriter.php:260
+msgid "Texts that were already translated by hand were kept."
+msgstr "Se han conservado los textos que ya se habían traducido a mano."
+
+#: src/Writer/MenuWriter.php:55
+msgid "The source menu no longer exists."
+msgstr "El menú original ya no existe."
+
+#. translators: %d: number of menu items
+#: src/Writer/MenuWriter.php:64
+#, php-format
+msgid "The menu was kept; %d empty language switcher item was removed from it."
+msgid_plural "The menu was kept; %d empty language switcher items were removed from it."
+msgstr[0] "Se ha conservado el menú; se ha quitado %d elemento vacío del selector de idioma."
+msgstr[1] "Se ha conservado el menú; se han quitado %d elementos vacíos del selector de idioma."
+
+#: src/Writer/MenuWriter.php:66
+#: src/Writer/PostWriter.php:419
+#: src/Writer/TermWriter.php:137
+msgid "A translation already exists."
+msgstr "Ya existe una traducción."
+
+#: src/Writer/MenuWriter.php:107
+#: assets/js/admin.js:211
+msgid "Menu"
+msgstr "Menú"
+
+#: src/Writer/MenuWriter.php:132
+msgid "The translated menu could not be created."
+msgstr "No se ha podido crear el menú traducido."
+
+#. translators: %d: number of menu items
+#: src/Writer/MenuWriter.php:200
+#, php-format
+msgid "%d menu item was left out because its page or category has no translation yet."
+msgid_plural "%d menu items were left out because their pages or categories have no translation yet."
+msgstr[0] "Se ha omitido %d elemento del menú porque su página o categoría aún no tiene traducción."
+msgstr[1] "Se han omitido %d elementos del menú porque sus páginas o categorías aún no tienen traducción."
+
+#: src/Writer/PostWriter.php:172
+#: assets/js/admin.js:780
+msgid "Content"
+msgstr "Contenido"
+
+#: src/Writer/PostWriter.php:173
+msgid "Block settings"
+msgstr "Ajustes del bloque"
+
+#: src/Writer/PostWriter.php:223
+msgid "The parent page has no translation yet, so this translation was created without a parent."
+msgstr "La página superior aún no tiene traducción, así que esta traducción se ha creado sin página superior."
+
+#: src/Writer/PostWriter.php:233
+msgid "Saved as a draft because your account may not publish this content type."
+msgstr "Guardado como borrador porque tu cuenta no puede publicar este tipo de contenido."
+
+#: src/Writer/PostWriter.php:289
+msgid "This item has ACF fields, but ACF is not active, so their texts were copied without translation."
+msgstr "Este elemento tiene campos de ACF, pero ACF no está activo, así que sus textos se han copiado sin traducir."
+
+#: src/Writer/PostWriter.php:390
+msgid "A translation made outside this plugin already exists."
+msgstr "Ya existe una traducción hecha fuera de este plugin."
+
+#: src/Writer/PostWriter.php:403
+msgid "The translation was edited by hand, so its texts were kept. Its images now point at the images of its language."
+msgstr "La traducción se editó a mano, así que se han conservado sus textos. Sus imágenes ahora apuntan a las imágenes de su idioma."
+
+#: src/Writer/PostWriter.php:405
+msgid "The translation was edited by hand, so it was kept."
+msgstr "La traducción se editó a mano, así que se ha conservado."
+
+#: src/Writer/PostWriter.php:413
+msgid "The translation is up to date. Its images now point at the images of its language."
+msgstr "La traducción está actualizada. Sus imágenes ahora apuntan a las imágenes de su idioma."
+
+#: src/Writer/PostWriter.php:415
+msgid "The translation is up to date."
+msgstr "La traducción está actualizada."
+
+#. translators: %s: category or tag name
+#: src/Writer/PostWriter.php:471
+#, php-format
+msgid "\"%s\" has no translation and your account may not create it, so it was left out."
+msgstr "«%s» no tiene traducción y tu cuenta no puede crearla, así que se ha omitido."
+
+#: src/Writer/StringWriter.php:139
+msgid "Yoast SEO: title templates and breadcrumbs"
+msgstr "Yoast SEO: plantillas de títulos y migas de pan"
+
+#: src/Writer/StringWriter.php:140
+msgid "Yoast SEO: social sharing"
+msgstr "Yoast SEO: compartir en redes sociales"
+
+#: src/Writer/StringWriter.php:141
+msgid "Site title and tagline"
+msgstr "Título del sitio y descripción corta"
+
+#: src/Writer/StringWriter.php:142
+#: src/Writer/StringWriter.php:143
+msgid "Widget titles"
+msgstr "Títulos de widgets"
+
+#: src/Writer/StringWriter.php:144
+msgid "Product attribute and taxonomy names"
+msgstr "Nombres de atributos de producto y taxonomías"
+
+#. translators: %s: ACF field group key
+#: src/Writer/StringWriter.php:151
+#, php-format
+msgid "Field labels: %s"
+msgstr "Etiquetas de campos: %s"
+
+#. translators: %s: content type or taxonomy key
+#: src/Writer/StringWriter.php:155
+#, php-format
+msgid "Content type names: %s"
+msgstr "Nombres de tipos de contenido: %s"
+
+#: src/Writer/StringWriter.php:158
+msgid "Elementor site settings (tagline)"
+msgstr "Ajustes del sitio de Elementor (descripción corta)"
+
+#. translators: %s: form name
+#: src/Writer/StringWriter.php:165
+#, php-format
+msgid "Form: %s"
+msgstr "Formulario: %s"
+
+#. translators: %s: settings option name
+#: src/Writer/StringWriter.php:169
+#, php-format
+msgid "Shop settings: %s"
+msgstr "Ajustes de la tienda: %s"
+
+#. translators: %s: settings option name
+#: src/Writer/StringWriter.php:173
+#, php-format
+msgid "Plugin settings: %s"
+msgstr "Ajustes del plugin: %s"
+
+#: src/Writer/StringWriter.php:266
+msgid "WPML String Translation is not active."
+msgstr "WPML String Translation no está activo."
+
+#: src/Writer/StringWriter.php:271
+msgid "These site texts no longer exist."
+msgstr "Estos textos del sitio ya no existen."
+
+#: src/Writer/StringWriter.php:299
+msgid "These site texts are already translated."
+msgstr "Estos textos del sitio ya están traducidos."
+
+#: src/Writer/StringWriter.php:299
+#: src/Writer/StringWriter.php:341
+msgid "Nothing to translate in these site texts."
+msgstr "No hay nada que traducir en estos textos del sitio."
+
+#: src/Writer/StringWriter.php:304
+msgid "Site text"
+msgstr "Texto del sitio"
+
+#. translators: 1: number of texts translated, 2: string group
+#: src/Writer/StringWriter.php:344
+#, php-format
+msgid "%1$d text translated in “%2$s”."
+msgid_plural "%1$d texts translated in “%2$s”."
+msgstr[0] "%1$d texto traducido en «%2$s»."
+msgstr[1] "%1$d textos traducidos en «%2$s»."
+
+#. translators: %d: number of texts left as they were
+#: src/Writer/StringWriter.php:347
+#, php-format
+msgid "%d existing translation was kept."
+msgid_plural "%d existing translations were kept."
+msgstr[0] "Se ha conservado %d traducción existente."
+msgstr[1] "Se han conservado %d traducciones existentes."
+
+#: src/Writer/TermWriter.php:130
+msgid "The source term no longer exists."
+msgstr "El término original ya no existe."
+
+#: src/Writer/TermWriter.php:160
+msgid "Term"
+msgstr "Término"
+
+#: views/settings.php:23
+msgid "Translation service"
+msgstr "Servicio de traducción"
+
+#: views/settings.php:24
+msgid "Translation style"
+msgstr "Estilo de traducción"
+
+#: views/settings.php:25
+msgid "Defaults for new jobs"
+msgstr "Valores por defecto para nuevos trabajos"
+
+#: views/settings.php:26
+msgid "Plugin language"
+msgstr "Idioma del plugin"
+
+#: views/settings.php:27
+msgid "Advanced"
+msgstr "Avanzado"
+
+#: views/settings.php:44
+msgid "Ollama, LM Studio and similar"
+msgstr "Ollama, LM Studio y similares"
+
+#: views/settings.php:45
+msgid "Your own server"
+msgstr "Tu propio servidor"
+
+#: views/settings.php:46
+msgid "Many models with one key"
+msgstr "Muchos modelos con una sola clave"
+
+#: views/settings.php:47
+#: views/settings.php:48
+msgid "Translation engine"
+msgstr "Motor de traducción"
+
+#: views/settings.php:54
+#: assets/js/admin.js:792
+msgid "Save translations as"
+msgstr "Guardar traducciones como"
+
+#: views/settings.php:56
+#: views/settings.php:92
+#: assets/js/admin.js:793
+msgid "Drafts"
+msgstr "Borradores"
+
+#: views/settings.php:56
+#: assets/js/admin.js:793
+msgid "Review first, then publish in one step"
+msgstr "Revisa primero y luego publica de una vez"
+
+#: views/settings.php:57
+#: assets/js/admin.js:794
+msgid "Like the original"
+msgstr "Como el original"
+
+#: views/settings.php:57
+#: assets/js/admin.js:794
+msgid "Published pages go live at once"
+msgstr "Las páginas publicadas se publican al instante"
+
+#: views/settings.php:58
+#: views/settings.php:89
+#: assets/js/admin.js:795
+msgid "Published"
+msgstr "Publicadas"
+
+#: views/settings.php:58
+#: assets/js/admin.js:795
+msgid "Everything goes live at once"
+msgstr "Todo se publica al instante"
+
+#: views/settings.php:64
+#: assets/js/admin.js:797
+msgid "Existing translations"
+msgstr "Traducciones existentes"
+
+#: views/settings.php:66
+#: assets/js/admin.js:798
+msgid "Keep them"
+msgstr "Conservarlas"
+
+#: views/settings.php:66
+#: assets/js/admin.js:798
+msgid "Only translate what is missing"
+msgstr "Traducir solo lo que falta"
+
+#: views/settings.php:67
+#: assets/js/admin.js:799
+msgid "Update outdated ones"
+msgstr "Actualizar las desactualizadas"
+
+#: views/settings.php:67
+#: assets/js/admin.js:799
+msgid "Hand-edited pages and menus are kept"
+msgstr "Se conservan las páginas y menús editados a mano"
+
+#: views/settings.php:68
+#: assets/js/admin.js:800
+msgid "Translate again"
+msgstr "Volver a traducir"
+
+#: views/settings.php:68
+#: assets/js/admin.js:800
+msgid "Replaces texts, also edited ones"
+msgstr "Sustituye los textos, también los editados"
+
+#: views/settings.php:74
+#: assets/js/admin.js:802
+msgid "URL slugs"
+msgstr "Slugs de URL"
+
+#: views/settings.php:76
+#: assets/js/admin.js:803
+msgid "Translated slug"
+msgstr "Slug traducido"
+
+#: views/settings.php:76
+#: assets/js/admin.js:803
+msgid "From the translated title"
+msgstr "A partir del título traducido"
+
+#: views/settings.php:77
+#: assets/js/admin.js:804
+msgid "Translated, Latin letters"
+msgstr "Traducido, en letras latinas"
+
+#: views/settings.php:77
+#: assets/js/admin.js:804
+msgid "For Russian, Arabic, Chinese…"
+msgstr "Para ruso, árabe, chino…"
+
+#: views/settings.php:78
+msgid "English slug"
+msgstr "Slug en inglés"
+
+#: views/settings.php:78
+msgid "English words in the URL for every language, e.g. for Arabic or Russian pages. Existing URLs are kept."
+msgstr "Palabras en inglés en la URL para todos los idiomas, p. ej., para páginas en árabe o ruso. Las URL existentes se conservan."
+
+#: views/settings.php:79
+#: assets/js/admin.js:805
+msgid "Original"
+msgstr "Original"
+
+#: views/settings.php:79
+#: assets/js/admin.js:805
+msgid "Keep the slug of the original"
+msgstr "Conservar el slug del original"
+
+#: views/settings.php:84
+msgid "Let the translator decide"
+msgstr "Dejar que decida el traductor"
+
+#: views/settings.php:85
+msgid "Formal"
+msgstr "Formal (usted)"
+
+#: views/settings.php:86
+msgid "Informal"
+msgstr "Informal (tú)"
+
+#: views/settings.php:90
+msgid "Private"
+msgstr "Privadas"
+
+#: views/settings.php:91
+msgid "Scheduled"
+msgstr "Programadas"
+
+#. translators: %s: choice card title.
+#: views/settings.php:122
+#: assets/js/admin.js:626
+#, php-format,js-format
+msgid "More about: %s"
+msgstr "Más sobre: %s"
+
+#: views/settings.php:132
+msgid "Connect your translation service and decide how translations should read and be saved."
+msgstr "Conecta tu servicio de traducción y decide cómo deben sonar y guardarse las traducciones."
+
+#: views/settings.php:137
+msgid "Translation memory emptied."
+msgstr "Se ha vaciado la memoria de traducción."
+
+#: views/settings.php:141
+msgid "Sections"
+msgstr "Secciones"
+
+#: views/settings.php:157
+msgid "Your content is sent to the service you choose, with your own API key. Costs are billed by that service."
+msgstr "Tu contenido se envía al servicio que elijas, con tu propia clave de API. Ese servicio factura los costes."
+
+#: views/settings.php:161
+msgid "Service"
+msgstr "Servicio"
+
+#: views/settings.php:184
+msgid "Endpoint URL (ending in /v1)"
+msgstr "URL del endpoint (terminada en /v1)"
+
+#: views/settings.php:184
+msgid "Server URL"
+msgstr "URL del servidor"
+
+#: views/settings.php:191
+msgid "API key"
+msgstr "Clave de API"
+
+#: views/settings.php:198
+msgid "Model"
+msgstr "Modelo"
+
+#: views/settings.php:205
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#: views/settings.php:207
+msgid "Terms"
+msgstr "Condiciones"
+
+#: views/settings.php:216
+msgid "Test saved connection"
+msgstr "Probar la conexión guardada"
+
+#: views/settings.php:223
+msgid "Local servers"
+msgstr "Servidores locales"
+
+#: views/settings.php:224
+msgid "Allow endpoints on this server or the local network (Ollama, LM Studio, self-hosted LibreTranslate)"
+msgstr "Permitir endpoints en este servidor o en la red local (Ollama, LM Studio, LibreTranslate autoalojado)"
+
+#: views/settings.php:233
+msgid "The more the translator knows about your site, the better the texts."
+msgstr "Cuanto más sepa el traductor sobre tu sitio, mejores serán los textos."
+
+#: views/settings.php:237
+msgid "Site description and translation instructions"
+msgstr "Descripción del sitio e instrucciones de traducción"
+
+#: views/settings.php:238
+msgid "Example: Industrial dough machines for bakeries; readers are bakery owners and engineers. Formal, technical tone. Translate “hamur kesme makinesi” as “dough divider”. Keep sentences short."
+msgstr "Ejemplo: Máquinas industriales de masa para panaderías; los lectores son dueños de panaderías e ingenieros. Tono formal y técnico. Traduce «hamur kesme makinesi» como «divisora de masa». Usa frases cortas."
+
+#. translators: %1$s: current character count, %2$s: character limit.
+#: views/settings.php:242
+#: assets/js/admin.js:1169
+#, php-format,js-format
+msgid "%1$s / %2$s characters"
+msgstr "%1$s / %2$s caracteres"
+
+#: views/settings.php:245
+msgid "Sent with every request to AI translation services (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Mistral, Groq, custom endpoint). Describe the site, its readers and tone, and add any rules: preferred terms, things to avoid, style. DeepL uses it only as background, Google Translate and LibreTranslate ignore it. Texts already in the translation memory keep their wording until you translate them again."
+msgstr "Se envía con cada solicitud a los servicios de traducción con IA (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Mistral, Groq, endpoint personalizado). Describe el sitio, sus lectores y su tono, y añade las reglas que quieras: términos preferidos, cosas que evitar, estilo. DeepL solo lo usa como contexto; Google Translate y LibreTranslate lo ignoran. Los textos que ya están en la memoria de traducción conservan su redacción hasta que los vuelvas a traducir."
+
+#: views/settings.php:248
+msgid "Never translate"
+msgstr "No traducir nunca"
+
+#: views/settings.php:250
+msgid "Brand, product and place names, one per line. They stay exactly as written."
+msgstr "Nombres de marcas, productos y lugares, uno por línea. Se quedan exactamente como están escritos."
+
+#: views/settings.php:254
+msgid "Form of address"
+msgstr "Tratamiento"
+
+#: views/settings.php:268
+msgid "You can change these again for every translation."
+msgstr "Puedes volver a cambiar esto en cada traducción."
+
+#: views/settings.php:283
+msgid "Which originals"
+msgstr "Qué originales"
+
+#: views/settings.php:297
+msgid "Language of the Lingobridge screens, menus and messages. It does not change the language of your site or of other plugins."
+msgstr "Idioma de las pantallas, menús y mensajes de Lingobridge. No cambia el idioma de tu sitio ni el de otros plugins."
+
+#: views/settings.php:301
+msgid "Show Lingobridge in"
+msgstr "Mostrar Lingobridge en"
+
+#: views/settings.php:303
+msgid "Same as WordPress (your profile language)"
+msgstr "El mismo que WordPress (el idioma de tu perfil)"
+
+#: views/settings.php:308
+msgid "Applies to every user of this site. Right-to-left languages are shown right to left."
+msgstr "Se aplica a todos los usuarios de este sitio. Los idiomas de derecha a izquierda se muestran de derecha a izquierda."
+
+#: views/settings.php:323
+msgid "Reuse earlier translations of the same text (saves cost)"
+msgstr "Reutilizar traducciones anteriores del mismo texto (ahorra costes)"
+
+#. translators: %s: number of stored segments
+#: views/settings.php:326
+#, php-format
+msgid "%s segments stored."
+msgstr "%s segmentos guardados."
+
+#: views/settings.php:330
+msgid "Empty the translation memory?"
+msgstr "¿Vaciar la memoria de traducción?"
+
+#: views/settings.php:330
+msgid "Translated pages stay. Texts translated again later are sent to your translation service again."
+msgstr "Las páginas traducidas se mantienen. Los textos que vuelvas a traducir más adelante se enviarán de nuevo a tu servicio de traducción."
+
+#: views/settings.php:330
+msgid "Empty memory"
+msgstr "Vaciar la memoria"
+
+#: views/settings.php:336
+msgid "Debug log"
+msgstr "Registro de depuración"
+
+#: views/settings.php:337
+msgid "Write errors to the PHP error log when WP_DEBUG_LOG is on (no content or keys are logged)"
+msgstr "Escribir los errores en el registro de errores de PHP cuando WP_DEBUG_LOG está activo (no se registran contenidos ni claves)"
+
+#: views/settings.php:344
+msgid "Clean up when uninstalling"
+msgstr "Limpiar al desinstalar"
+
+#: views/settings.php:345
+msgid "Delete settings, keys, jobs and translation memory. Translated pages always stay."
+msgstr "Borrar los ajustes, las claves, los trabajos y la memoria de traducción. Las páginas traducidas siempre se mantienen."
+
+#: views/settings.php:353
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: assets/js/admin.js:94
+#: assets/js/memory.js:55
+msgid "Something went wrong. Please try again."
+msgstr "Algo ha salido mal. Inténtalo de nuevo."
+
+#: assets/js/admin.js:158
+#: assets/js/memory.js:144
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: assets/js/admin.js:177
+msgid "Running"
+msgstr "En curso"
+
+#: assets/js/admin.js:178
+msgid "Paused"
+msgstr "En pausa"
+
+#: assets/js/admin.js:179
+msgid "Stopped"
+msgstr "Detenido"
+
+#: assets/js/admin.js:180
+msgid "Finished"
+msgstr "Terminado"
+
+#: assets/js/admin.js:181
+#: assets/js/admin.js:1069
+msgid "Waiting"
+msgstr "En espera"
+
+#: assets/js/admin.js:182
+#: assets/js/admin.js:1067
+msgid "Skipped"
+msgstr "Omitido"
+
+#: assets/js/admin.js:183
+#: assets/js/admin.js:1068
+msgid "Failed"
+msgstr "Fallido"
+
+#: assets/js/admin.js:211
+msgid "Page/post"
+msgstr "Página/entrada"
+
+#: assets/js/admin.js:211
+msgid "Category/tag"
+msgstr "Categoría/etiqueta"
+
+#: assets/js/admin.js:211
+#: assets/js/admin.js:787
+#: assets/js/admin.js:842
+msgid "Site texts"
+msgstr "Textos del sitio"
+
+#: assets/js/admin.js:251
+msgid "Your site is ready in new languages."
+msgstr "Tu sitio está listo en nuevos idiomas."
+
+#: assets/js/admin.js:252
+msgid "This plugin is free and open source. If it saved you time, you can support its development."
+msgstr "Este plugin es libre y de código abierto. Si te ha ahorrado tiempo, puedes apoyar su desarrollo."
+
+#: assets/js/admin.js:345
+#: assets/js/admin.js:577
+#: assets/js/memory.js:255
+msgid "Try again"
+msgstr "Reintentar"
+
+#. translators: %d: number of translations
+#: assets/js/admin.js:360
+#, js-format
+msgid "%d translation published."
+msgid_plural "%d translations published."
+msgstr[0] "%d traducción publicada."
+msgstr[1] "%d traducciones publicadas."
+
+#: assets/js/admin.js:379
+msgid "Progress"
+msgstr "Progreso"
+
+#: assets/js/admin.js:388
+msgid "translated"
+msgstr "traducidos"
+
+#: assets/js/admin.js:389
+msgid "skipped"
+msgstr "omitidos"
+
+#: assets/js/admin.js:390
+msgid "failed"
+msgstr "fallidos"
+
+#: assets/js/admin.js:391
+msgid "waiting"
+msgstr "en espera"
+
+#. translators: %s: list of languages
+#: assets/js/admin.js:413
+#, js-format
+msgid "Translation into %s"
+msgstr "Traducción a %s"
+
+#: assets/js/admin.js:414
+#: assets/js/admin.js:1018
+msgid "Trial of one page"
+msgstr "Prueba con una página"
+
+#. translators: 1: finished items, 2: all items
+#: assets/js/admin.js:416
+#, js-format
+msgid "%1$d of %2$d items"
+msgstr "%1$d de %2$d elementos"
+
+#: assets/js/admin.js:442
+msgid "Latest problems"
+msgstr "Últimos problemas"
+
+#: assets/js/admin.js:460
+msgid "You can leave this screen; translation continues in the background."
+msgstr "Puedes salir de esta pantalla; la traducción continúa en segundo plano."
+
+#. translators: %d: number of failed items
+#: assets/js/admin.js:464
+#, js-format
+msgid "Finished with %d failed item. Nothing was written for failed items; you can try them again."
+msgid_plural "Finished with %d failed items. Nothing was written for failed items; you can try them again."
+msgstr[0] "Terminado con %d elemento fallido. No se ha escrito nada para los elementos fallidos; puedes volver a intentarlo."
+msgstr[1] "Terminado con %d elementos fallidos. No se ha escrito nada para los elementos fallidos; puedes volver a intentarlo."
+
+#: assets/js/admin.js:465
+msgid "All done. Review the drafts, then publish them in one step."
+msgstr "Todo listo. Revisa los borradores y luego publícalos de una vez."
+
+#: assets/js/admin.js:465
+msgid "Everything was already translated, so nothing had to be done."
+msgstr "Todo estaba ya traducido, así que no ha hecho falta hacer nada."
+
+#: assets/js/admin.js:480
+msgid "Pause"
+msgstr "Pausar"
+
+#: assets/js/admin.js:483
+msgid "Continue"
+msgstr "Continuar"
+
+#: assets/js/admin.js:486
+msgid "Publish all drafts"
+msgstr "Publicar todos los borradores"
+
+#: assets/js/admin.js:490
+msgid "Publish all drafts?"
+msgstr "¿Publicar todos los borradores?"
+
+#: assets/js/admin.js:491
+msgid "Publish every draft translation from this job whose original is published?"
+msgstr "¿Publicar todas las traducciones en borrador de este trabajo cuyo original esté publicado?"
+
+#: assets/js/admin.js:492
+msgid "Publish"
+msgstr "Publicar"
+
+#: assets/js/admin.js:499
+msgid "Try failed items again"
+msgstr "Reintentar los fallidos"
+
+#: assets/js/admin.js:502
+#: assets/js/admin.js:508
+msgid "Stop"
+msgstr "Detener"
+
+#: assets/js/admin.js:506
+msgid "Stop this translation?"
+msgstr "¿Detener esta traducción?"
+
+#: assets/js/admin.js:507
+msgid "Finished items stay translated. A stopped job cannot be continued; use Pause for a break."
+msgstr "Los elementos terminados siguen traducidos. Un trabajo detenido no se puede continuar; usa Pausar para hacer una pausa."
+
+#: assets/js/admin.js:515
+msgid "Open full report"
+msgstr "Abrir el informe completo"
+
+#: assets/js/admin.js:518
+msgid "New translation"
+msgstr "Nueva traducción"
+
+#: assets/js/admin.js:527
+msgid "View"
+msgstr "Ver"
+
+#: assets/js/admin.js:530
+#: assets/js/memory.js:126
+msgid "Edit"
+msgstr "Editar"
+
+#: assets/js/admin.js:538
+#: assets/js/admin.js:1066
+msgid "Translated"
+msgstr "Traducido"
+
+#: assets/js/admin.js:545
+msgid "Item"
+msgstr "Elemento"
+
+#: assets/js/admin.js:546
+#: assets/js/admin.js:990
+msgid "Language"
+msgstr "Idioma"
+
+#: assets/js/admin.js:547
+msgid "Status"
+msgstr "Estado"
+
+#: assets/js/admin.js:548
+msgid "Note"
+msgstr "Nota"
+
+#: assets/js/admin.js:549
+msgid "Links"
+msgstr "Enlaces"
+
+#: assets/js/admin.js:600
+msgid "optional"
+msgstr "opcional"
+
+#: assets/js/admin.js:726
+msgid "Ready"
+msgstr "Listo"
+
+#: assets/js/admin.js:726
+msgid "Please note"
+msgstr "Ten en cuenta"
+
+#: assets/js/admin.js:726
+msgid "Must be fixed"
+msgstr "Hay que corregirlo"
+
+#: assets/js/admin.js:740
+msgid "Check"
+msgstr "Comprobación"
+
+#: assets/js/admin.js:740
+msgid "Everything needed for a translation is in place."
+msgstr "Está todo lo necesario para una traducción."
+
+#: assets/js/admin.js:740
+msgid "Something is missing before a translation can start."
+msgstr "Falta algo antes de poder empezar una traducción."
+
+#: assets/js/admin.js:746
+msgid "Fix the items marked in red, then reload this page."
+msgstr "Corrige los puntos marcados en rojo y luego recarga esta página."
+
+#: assets/js/admin.js:747
+msgid "Check again"
+msgstr "Volver a comprobar"
+
+#: assets/js/admin.js:750
+msgid "Open settings"
+msgstr "Abrir ajustes"
+
+#: assets/js/admin.js:777
+#: assets/js/admin.js:838
+msgid "Languages"
+msgstr "Idiomas"
+
+#: assets/js/admin.js:786
+#: assets/js/admin.js:841
+msgid "Menus"
+msgstr "Menús"
+
+#: assets/js/admin.js:787
+msgid "SEO title templates, breadcrumbs, field labels, widget titles, the tagline, form texts and shop emails (WPML String Translation)"
+msgstr "Plantillas de títulos SEO, migas de pan, etiquetas de campos, títulos de widgets, la descripción corta, textos de formularios y correos de la tienda (WPML String Translation)"
+
+#: assets/js/admin.js:789
+#: assets/js/admin.js:842
+msgid "Images"
+msgstr "Imágenes"
+
+#: assets/js/admin.js:789
+msgid "Title, alternative text and caption of the images these pages use (WPML Media Translation)"
+msgstr "Título, texto alternativo y leyenda de las imágenes que usan estas páginas (WPML Media Translation)"
+
+#: assets/js/admin.js:825
+msgid "Choose"
+msgstr "Elegir"
+
+#. translators: %s: language name
+#: assets/js/admin.js:825
+#, js-format
+msgid "Original language: %s"
+msgstr "Idioma original: %s"
+
+#: assets/js/admin.js:839
+msgid "Pages and posts"
+msgstr "Páginas y entradas"
+
+#: assets/js/admin.js:840
+msgid "Categories and tags"
+msgstr "Categorías y etiquetas"
+
+#: assets/js/admin.js:843
+msgid "Characters per language"
+msgstr "Caracteres por idioma"
+
+#: assets/js/admin.js:845
+msgid "Characters in total"
+msgstr "Caracteres en total"
+
+#: assets/js/admin.js:847
+msgid "Translate the site"
+msgstr "Traducir el sitio"
+
+#: assets/js/admin.js:901
+msgid "Summary"
+msgstr "Resumen"
+
+#: assets/js/admin.js:904
+msgid "Your translation service bills by characters or tokens. An item is written only when every part of it translated correctly."
+msgstr "Tu servicio de traducción factura por caracteres o tokens. Un elemento solo se escribe cuando todas sus partes se han traducido correctamente."
+
+#: assets/js/admin.js:917
+#: assets/js/admin.js:987
+msgid "Search a page…"
+msgstr "Buscar una página…"
+
+#: assets/js/admin.js:918
+msgid "Pages"
+msgstr "Páginas"
+
+#: assets/js/admin.js:935
+msgid "No page found. Try another word."
+msgstr "No se ha encontrado ninguna página. Prueba con otra palabra."
+
+#: assets/js/admin.js:950
+msgid "Translate this page now"
+msgstr "Traducir esta página ahora"
+
+#: assets/js/admin.js:954
+msgid "Choose a page first."
+msgstr "Elige primero una página."
+
+#: assets/js/admin.js:958
+msgid "Translating… this can take a minute."
+msgstr "Traduciendo… puede tardar un minuto."
+
+#: assets/js/admin.js:964
+msgid "Preview the translation"
+msgstr "Vista previa de la traducción"
+
+#: assets/js/admin.js:967
+msgid "Edit it"
+msgstr "Editarla"
+
+#: assets/js/admin.js:970
+msgid "The page was translated."
+msgstr "Se ha traducido la página."
+
+#: assets/js/admin.js:972
+msgid "Skipped."
+msgstr "Omitido."
+
+#: assets/js/admin.js:976
+msgid "The service is busy; the page will be finished in the background."
+msgstr "El servicio está ocupado; la página se terminará en segundo plano."
+
+#: assets/js/admin.js:986
+msgid "Try one page"
+msgstr "Probar con una página"
+
+#: assets/js/admin.js:986
+msgid "Translate a single page as a draft to check quality and cost before translating the whole site."
+msgstr "Traduce una sola página como borrador para comprobar la calidad y el coste antes de traducir todo el sitio."
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1023
+#, js-format
+msgid "%d translated"
+msgstr "%d traducidos"
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1024
+#, js-format
+msgid "%d skipped"
+msgstr "%d omitidos"
+
+#. translators: %d: number of items
+#: assets/js/admin.js:1025
+#, js-format
+msgid "%d failed"
+msgstr "%d fallidos"
+
+#: assets/js/admin.js:1040
+msgid "No translation jobs yet."
+msgstr "Aún no hay trabajos de traducción."
+
+#: assets/js/admin.js:1041
+msgid "Each translation you start appears here with its progress and a report for every item."
+msgstr "Cada traducción que inicies aparece aquí con su progreso y un informe de cada elemento."
+
+#: assets/js/admin.js:1056
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+#: assets/js/admin.js:1065
+msgid "All"
+msgstr "Todos"
+
+#: assets/js/admin.js:1080
+msgid "Delete this report"
+msgstr "Borrar este informe"
+
+#: assets/js/admin.js:1084
+msgid "Delete this report?"
+msgstr "¿Borrar este informe?"
+
+#: assets/js/admin.js:1085
+msgid "Only the report is deleted. Translated pages stay."
+msgstr "Solo se borra el informe. Las páginas traducidas se mantienen."
+
+#: assets/js/admin.js:1086
+#: assets/js/memory.js:128
+msgid "Delete"
+msgstr "Borrar"
+
+#: assets/js/admin.js:1099
+msgid "All jobs"
+msgstr "Todos los trabajos"
+
+#: assets/js/admin.js:1118
+msgid "Nothing here."
+msgstr "No hay nada aquí."
+
+#: assets/js/admin.js:1122
+#: assets/js/memory.js:201
+msgid "Previous"
+msgstr "Anterior"
+
+#. translators: 1: current page, 2: number of pages
+#. translators: 1: current page, 2: number of pages.
+#: assets/js/admin.js:1126
+#: assets/js/memory.js:207
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Página %1$d de %2$d"
+
+#: assets/js/admin.js:1127
+#: assets/js/memory.js:202
+msgid "Next"
+msgstr "Siguiente"
+
+#: assets/js/admin.js:1189
+msgid "You have unsaved changes."
+msgstr "Tienes cambios sin guardar."
+
+#: assets/js/admin.js:1195
+msgid "Testing…"
+msgstr "Probando…"
+
+#: assets/js/admin.js:1197
+msgid "Connection works."
+msgstr "La conexión funciona."
+
+#: assets/js/memory.js:73
+msgid "Translation memory entries"
+msgstr "Registros de la memoria de traducción"
+
+#: assets/js/memory.js:74
+msgid "Translation memory pagination"
+msgstr "Paginación de la memoria de traducción"
+
+#: assets/js/memory.js:75
+msgid "Tags like <x1/> stand for links and formatting: keep them. Changes here are used by later translations; pages that are already translated do not change until you translate them again."
+msgstr "Las etiquetas como <x1/> representan enlaces y formato: consérvalas. Los cambios que hagas aquí se usan en las traducciones posteriores; las páginas ya traducidas no cambian hasta que las vuelvas a traducir."
+
+#: assets/js/memory.js:77
+msgid "Search"
+msgstr "Buscar"
+
+#: assets/js/memory.js:78
+msgid "Language pair"
+msgstr "Par de idiomas"
+
+#: assets/js/memory.js:88
+msgid "All languages"
+msgstr "Todos los idiomas"
+
+#: assets/js/memory.js:111
+msgid "Source text"
+msgstr "Texto original"
+
+#: assets/js/memory.js:112
+#: assets/js/memory.js:141
+msgid "Translated text"
+msgstr "Texto traducido"
+
+#: assets/js/memory.js:116
+msgid "Provider:"
+msgstr "Proveedor:"
+
+#: assets/js/memory.js:117
+msgid "Created:"
+msgstr "Creado:"
+
+#: assets/js/memory.js:145
+msgid "Save"
+msgstr "Guardar"
+
+#: assets/js/memory.js:149
+msgid "Saving…"
+msgstr "Guardando…"
+
+#: assets/js/memory.js:154
+msgid "Entry saved."
+msgstr "Registro guardado."
+
+#: assets/js/memory.js:171
+msgid "Yes"
+msgstr "Sí"
+
+#: assets/js/memory.js:174
+msgid "Deleting…"
+msgstr "Borrando…"
+
+#: assets/js/memory.js:176
+msgid "Entry deleted."
+msgstr "Registro borrado."
+
+#: assets/js/memory.js:189
+msgid "No"
+msgstr "No"
+
+#: assets/js/memory.js:190
+msgid "Delete this entry?"
+msgstr "¿Borrar este registro?"
+
+#. translators: %d: number of entries matching the filters.
+#: assets/js/memory.js:210
+#, js-format
+msgid "%d entries"
+msgstr "%d registros"
+
+#: assets/js/memory.js:243
+msgid "No entries found."
+msgstr "No se han encontrado registros."
