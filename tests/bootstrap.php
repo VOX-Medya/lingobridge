@@ -23,6 +23,9 @@ if ( ! is_plugin_active( 'lingobridge/lingobridge.php' ) ) {
 	}
 }
 \Lingobridge\Installer::install();
+// AIOSEO's table must exist before any test runs: the adapter checks for it once per request,
+// so creating it later (in SiteTranslationTest) fails on a fresh database.
+$GLOBALS['wpdb']->query( "CREATE TABLE IF NOT EXISTS {$GLOBALS['wpdb']->prefix}aioseo_posts ( id bigint(20) unsigned NOT NULL AUTO_INCREMENT, post_id bigint(20) unsigned NOT NULL, title text, description text, keyphrases longtext, og_title text, og_description text, twitter_title text, twitter_description text, canonical_url text, seo_score int(11) NOT NULL DEFAULT 0, page_analysis longtext, created datetime NOT NULL, updated datetime NOT NULL, PRIMARY KEY (id), KEY post_id (post_id) )" );
 require __DIR__ . '/fixtures/FakeProvider.php';
 add_filter( 'lingobridge_make_provider', static fn() => new Lingobridge_Fake_Provider() );
 wp_set_current_user( 1 );

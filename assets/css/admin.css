@@ -325,7 +325,7 @@
 
 .lb-choices {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
 	gap: 10px;
 }
 
@@ -430,7 +430,7 @@
 .lb-choice__text {
 	flex: 1;
 	min-inline-size: 0;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 	font-weight: 500;
 	line-height: 1.35;
 }

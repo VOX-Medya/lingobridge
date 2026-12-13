@@ -113,6 +113,15 @@ Each item is checked: all placeholders for markup and protected words must come 
 
 Yes, with filters: `lingobridge_elementor_widgets`, `lingobridge_block_attributes`, `lingobridge_post_adapters`, `lingobridge_translated_custom_fields`, `lingobridge_provider_definitions` and `lingobridge_make_provider`.
 
+== Screenshots ==
+
+1. The wizard checks WPML, your languages and your translation service, shows how much text will be translated, and lets you choose the languages, the content and how translations are saved.
+2. The whole site is translated in the background. You can pause, stop or leave the screen at any time.
+3. The report lists every item with its language and status. Publish all drafts in one click, or retry the items that failed.
+4. Translation memory: search, edit and delete earlier translations. Your corrections are reused by later translations.
+5. Settings: choose a translation service and use your own API key, saved encrypted or defined in wp-config.php.
+6. Translation style: describe your site, list the words that must never be translated and choose the form of address.
+
 == Changelog ==
 
 = 2.0.0 =

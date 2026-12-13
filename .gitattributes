@@ -1,5 +1,6 @@
 # Files left out of release archives (git archive), same list as .distignore.
 /.github export-ignore
+/.wordpress-org export-ignore
 /bin export-ignore
 /tests export-ignore
 /docs export-ignore
