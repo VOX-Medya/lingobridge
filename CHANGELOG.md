@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The author's name ("Mehmet Aksoy") on the Plugins screen, the support card and the footer links to Lingobridge's project page: https://mehmetaksoy.dev/open-source/#lingobridge (`LINGOBRIDGE_AUTHOR_URL`).
 - "Support the project" links open Buy Me a Coffee (buymeacoffee.com/mehmetaksoy): `LINGOBRIDGE_DONATE_URL`, readme.txt's Donate link and the READMEs. The author's name links to mehmetaksoy.dev on the Plugins screen, the support card and the footer, and opens in a new tab; `LINGOBRIDGE_AUTHOR_URL` or the `lingobridge_author_url` filter changes that address in one place.
 
 ## 2.0.0

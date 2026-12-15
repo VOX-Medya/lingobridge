@@ -25,9 +25,9 @@ define( 'LINGOBRIDGE_URL', plugin_dir_url( __FILE__ ) );
 
 if ( ! defined( 'LINGOBRIDGE_AUTHOR_URL' ) ) {
 	/**
-	 * Where the author's name links to. Point it at the project page once mehmetaksoy.dev has one.
+	 * Where the author's name links to: the project's page on mehmetaksoy.dev.
 	 */
-	define( 'LINGOBRIDGE_AUTHOR_URL', 'https://mehmetaksoy.dev/' );
+	define( 'LINGOBRIDGE_AUTHOR_URL', 'https://mehmetaksoy.dev/open-source/#lingobridge' );
 }
 
 if ( ! defined( 'LINGOBRIDGE_DONATE_URL' ) ) {

@@ -96,11 +96,11 @@ class StringWriterTest extends TestCase {
 
 	public function test_support_links_point_to_the_author_and_can_be_hidden(): void {
 		$this->assertSame( 'https://buymeacoffee.com/mehmetaksoy', Donation::url() );
-		$this->assertSame( 'https://mehmetaksoy.dev/', Donation::author_url() );
+		$this->assertSame( 'https://mehmetaksoy.dev/open-source/#lingobridge', Donation::author_url() );
 		$footer = Donation::footer_text( 'Thank you' );
 		$this->assertStringContainsString( 'href="https://buymeacoffee.com/mehmetaksoy"', $footer );
-		$this->assertStringContainsString( '<a href="https://mehmetaksoy.dev/" target="_blank" rel="noopener noreferrer">Mehmet Aksoy</a>', $footer );
-		$this->assertSame( array( 'By <a target="_blank" rel="noopener noreferrer" href="https://mehmetaksoy.dev/">Mehmet Aksoy</a>', '<a href="https://buymeacoffee.com/mehmetaksoy" target="_blank" rel="noopener noreferrer">Support the project ♥</a>' ), \Lingobridge\Admin\Admin::row_meta( array( 'By <a href="https://example.com/">Mehmet Aksoy</a>' ), plugin_basename( LINGOBRIDGE_FILE ) ) );
+		$this->assertStringContainsString( '<a href="https://mehmetaksoy.dev/open-source/#lingobridge" target="_blank" rel="noopener noreferrer">Mehmet Aksoy</a>', $footer );
+		$this->assertSame( array( 'By <a target="_blank" rel="noopener noreferrer" href="https://mehmetaksoy.dev/open-source/#lingobridge">Mehmet Aksoy</a>', '<a href="https://buymeacoffee.com/mehmetaksoy" target="_blank" rel="noopener noreferrer">Support the project ♥</a>' ), \Lingobridge\Admin\Admin::row_meta( array( 'By <a href="https://example.com/">Mehmet Aksoy</a>' ), plugin_basename( LINGOBRIDGE_FILE ) ) );
 		$this->assertStringContainsString( 'rel="noopener noreferrer"', $footer );
 
 		$off = static fn() => '';
