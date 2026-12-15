@@ -130,14 +130,25 @@ final class Admin {
 	}
 
 	/**
-	 * Plugins screen meta row: donation link.
+	 * Plugins screen meta row: author link opens in a new tab and follows LINGOBRIDGE_AUTHOR_URL, donation link.
 	 *
 	 * @param string[] $meta Meta links.
 	 * @param string   $file Plugin file.
 	 * @return string[]
 	 */
 	public static function row_meta( array $meta, string $file ): array {
-		if ( plugin_basename( LINGOBRIDGE_FILE ) === $file && '' !== Donation::url() ) {
+		if ( plugin_basename( LINGOBRIDGE_FILE ) !== $file ) {
+			return $meta;
+		}
+		$author = Donation::author_url();
+		foreach ( $meta as $index => $item ) {
+			if ( '' !== $author ) {
+				$item = (string) preg_replace( '/<a ([^>]*)href="[^"]*"([^>]*)>Mehmet Aksoy<\/a>/', '<a $1href="' . esc_url( $author ) . '"$2>Mehmet Aksoy</a>', (string) $item );
+			}
+			// WordPress prints the author link without a target.
+			$meta[ $index ] = preg_replace( '/<a (?![^>]*\btarget=)(?![^>]*\bclass="[^"]*thickbox)([^>]*\bhref="https?:\/\/[^"]*")/', '<a target="_blank" rel="noopener noreferrer" $1', $item );
+		}
+		if ( '' !== Donation::url() ) {
 			$meta[] = '<a href="' . esc_url( Donation::url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support the project', 'lingobridge' ) . ' ♥</a>';
 		}
 		return $meta;

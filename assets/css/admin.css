@@ -1039,6 +1039,9 @@
 	letter-spacing: 0.02em;
 	color: var(--lb-rose-ink);
 }
+.lb-donate__eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lb-donate__eyebrow a:hover,
+.lb-donate__eyebrow a:focus { text-decoration-thickness: 2px; box-shadow: none; }
 .lb-donate__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .lb-donate .lb-btn--quiet { background: rgba(255, 255, 255, 0.7); }
 

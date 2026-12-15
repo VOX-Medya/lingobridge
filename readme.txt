@@ -1,6 +1,6 @@
 === Lingobridge – AI Translator for WPML ===
 Contributors: mehmetaksoyq
-Donate link: https://mehmetaksoy.dev/
+Donate link: https://buymeacoffee.com/mehmetaksoy
 Tags: translation, wpml, multilingual, seo, elementor
 Requires at least: 6.5
 Tested up to: 7.2

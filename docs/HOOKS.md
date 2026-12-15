@@ -151,6 +151,14 @@ Languages offered under *Settings → Plugin language* (locale → name in that 
 apply_filters( 'lingobridge_interface_languages', array $languages );
 ```
 
+### `lingobridge_author_url`
+
+Address the author's name links to on the Plugins screen, the support card and the footer. Return an empty string for plain text (same as `define( 'LINGOBRIDGE_AUTHOR_URL', '' )`).
+
+```php
+apply_filters( 'lingobridge_author_url', string $url );
+```
+
 ### `lingobridge_donate_url`
 
 Support page URL used by the support card and links. Return an empty string to hide them all (same as `define( 'LINGOBRIDGE_DONATE_URL', '' )`).
@@ -194,4 +202,5 @@ add_action( 'lingobridge_job_finished', static function ( int $job_id, array $co
 | --- | --- |
 | `LINGOBRIDGE_API_KEY_<SERVICE>` | API key for a service (`OPENAI`, `ANTHROPIC`, `GEMINI`, `DEEPL`, `GOOGLE`, `OPENROUTER`, `DEEPSEEK`, `MISTRAL`, `GROQ`, `CUSTOM`, `LIBRETRANSLATE`). Wins over a saved key. |
 | `LINGOBRIDGE_ENCRYPTION_KEY` | Own key material for encrypting stored API keys. Changing it makes saved keys unreadable; enter them again. |
-| `LINGOBRIDGE_DONATE_URL` | Support page; empty string hides all support links. |
+| `LINGOBRIDGE_AUTHOR_URL` | Where the author's name links to; empty string shows plain text. |
+| `LINGOBRIDGE_DONATE_URL` | Support page (Buy Me a Coffee); empty string hides all support links. |

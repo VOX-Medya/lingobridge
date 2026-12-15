@@ -284,7 +284,7 @@ docs/                  Architecture, hooks, testing guide, known issues
 
 - Lisez **[CONTRIBUTING.md](CONTRIBUTING.md)** avant d’envoyer une pull request.
 - Signalez les problèmes de sécurité en privé, comme décrit dans **[SECURITY.md](SECURITY.md)**, et non dans des tickets publics.
-- Lingobridge est gratuite. Si elle vous fait gagner du temps, vous pouvez soutenir son développement sur [mehmetaksoy.dev](https://mehmetaksoy.dev/).
+- Lingobridge est gratuite. Si elle vous fait gagner du temps, vous pouvez soutenir son développement sur [Buy Me a Coffee](https://buymeacoffee.com/mehmetaksoy).
 
 ## Licence et marques
 

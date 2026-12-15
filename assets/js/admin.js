@@ -238,6 +238,15 @@
 		}
 	}
 
+	function byline( url ) {
+		/* translators: %s: author name */
+		var parts = __( 'Made by %s', 'lingobridge' ).split( '%s' );
+		var name = /^https:\/\//i.test( url || '' )
+			? el( 'a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: 'Mehmet Aksoy' } )
+			: 'Mehmet Aksoy';
+		return el( 'span', { className: 'lb-donate__eyebrow' }, [ parts[ 0 ], name, parts.slice( 1 ).join( 'Mehmet Aksoy' ) ] );
+	}
+
 	function donationCard( donate ) {
 		// The jobs screen already has the card in the page.
 		if ( ! donate || ! donate.visible || ! safeUrl( donate.url ) || document.getElementById( 'lingobridge-donate' ) ) {
@@ -246,8 +255,7 @@
 		var card = el( 'aside', { className: 'lingobridge-donate lb-donate', 'aria-label': __( 'Support Lingobridge', 'lingobridge' ) }, [
 			el( 'span', { className: 'lb-donate__art', 'aria-hidden': 'true' }, [ tile( 'heart', 'rose' ), tile( 'language', 'lilac' ), tile( 'coffee', 'peach' ) ] ),
 			el( 'div', { className: 'lb-donate__text' }, [
-				/* translators: %s: author name */
-				el( 'span', { className: 'lb-donate__eyebrow', text: sprintf( __( 'Made by %s', 'lingobridge' ), 'Mehmet Aksoy' ) } ),
+				byline( donate.author ),
 				el( 'strong', { text: __( 'Your site is ready in new languages.', 'lingobridge' ) } ),
 				el( 'span', { text: __( 'This plugin is free and open source. If it saved you time, you can support its development.', 'lingobridge' ) } ),
 			] ),

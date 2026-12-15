@@ -314,7 +314,7 @@ docs/                  Architecture, hooks, testing guide, known issues
 
 - اقرأ **[CONTRIBUTING.md](CONTRIBUTING.md)** قبل إرسال طلب سحب.
 - أبلغ عن المشكلات الأمنية بشكل خاص كما هو موضّح في **[SECURITY.md](SECURITY.md)**، وليس في البلاغات العامة (issues).
-- Lingobridge مجاني. إذا وفّر عليك الوقت، يمكنك دعم تطويره على [mehmetaksoy.dev](https://mehmetaksoy.dev/).
+- Lingobridge مجاني. إذا وفّر عليك الوقت، يمكنك دعم تطويره على [Buy Me a Coffee](https://buymeacoffee.com/mehmetaksoy).
 
 ## الترخيص والعلامات التجارية
 

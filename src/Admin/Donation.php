@@ -32,6 +32,22 @@ final class Donation {
 	}
 
 	/**
+	 * Where the author's name links to, empty for plain text.
+	 *
+	 * @return string
+	 */
+	public static function author_url(): string {
+		$url = defined( 'LINGOBRIDGE_AUTHOR_URL' ) ? (string) LINGOBRIDGE_AUTHOR_URL : '';
+		/**
+		 * Filters the address the author's name links to. Return an empty string for plain text.
+		 *
+		 * @param string $url URL.
+		 */
+		$url = (string) apply_filters( 'lingobridge_author_url', $url );
+		return 0 === strpos( $url, 'https://' ) ? esc_url_raw( $url ) : '';
+	}
+
+	/**
 	 * Whether to show the card to a user.
 	 *
 	 * @param int $user_id User.
@@ -56,11 +72,12 @@ final class Donation {
 	 * Data for the scripts.
 	 *
 	 * @param int $user_id User.
-	 * @return array{url:string,visible:bool}
+	 * @return array{url:string,author:string,visible:bool}
 	 */
 	public static function payload( int $user_id ): array {
 		return array(
 			'url'     => self::url(),
+			'author'  => self::author_url(),
 			'visible' => self::visible( $user_id ),
 		);
 	}
@@ -76,6 +93,20 @@ final class Donation {
 	}
 
 	/**
+	 * The byline with the author's name linked to LINGOBRIDGE_AUTHOR_URL, escaped.
+	 *
+	 * @return string
+	 */
+	public static function byline_html(): string {
+		$url  = self::author_url();
+		$name = '' === $url
+			? esc_html( 'Mehmet Aksoy' )
+			: '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( 'Mehmet Aksoy' ) . '</a>';
+		/* translators: %s: author name */
+		return sprintf( esc_html__( 'Made by %s', 'lingobridge' ), $name );
+	}
+
+	/**
 	 * Footer line on the plugin's own screens, in place of "Thank you for creating with WordPress".
 	 *
 	 * @param string $text Default footer text.
@@ -87,8 +118,8 @@ final class Donation {
 			return (string) $text;
 		}
 		return sprintf(
-			'<span class="lb-footer-credit">%1$s · <a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a></span>',
-			esc_html( 'Lingobridge · ' . self::byline() ),
+			'<span class="lb-footer-credit">Lingobridge · %1$s · <a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a></span>',
+			self::byline_html(),
 			esc_url( $url ),
 			esc_html__( 'Support the project', 'lingobridge' ) . ' ♥'
 		);
@@ -111,7 +142,7 @@ final class Donation {
 				<?php Icons::tile( 'coffee', 'peach' ); ?>
 			</span>
 			<div class="lb-donate__text">
-				<span class="lb-donate__eyebrow"><?php echo esc_html( self::byline() ); ?></span>
+				<span class="lb-donate__eyebrow"><?php echo self::byline_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in byline_html(). ?></span>
 				<strong><?php esc_html_e( 'This plugin is free and open source.', 'lingobridge' ); ?></strong>
 				<span><?php esc_html_e( 'If it saved you time, you can support its development.', 'lingobridge' ); ?></span>
 			</div>

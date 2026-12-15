@@ -284,7 +284,7 @@ docs/                  Architecture, hooks, testing guide, known issues
 
 - Pull request göndermeden önce **[CONTRIBUTING.md](CONTRIBUTING.md)** dosyasını okuyun.
 - Güvenlik sorunlarını herkese açık issue'larda değil, **[SECURITY.md](SECURITY.md)** dosyasında anlatıldığı şekilde gizli olarak bildirin.
-- Lingobridge ücretsizdir. Size zaman kazandırıyorsa geliştirilmesine [mehmetaksoy.dev](https://mehmetaksoy.dev/) adresinden destek olabilirsiniz.
+- Lingobridge ücretsizdir. Size zaman kazandırıyorsa geliştirilmesine [Buy Me a Coffee](https://buymeacoffee.com/mehmetaksoy) adresinden destek olabilirsiniz.
 
 ## Lisans ve markalar
 
