@@ -285,11 +285,12 @@
 	 * @param {Object}   links  { report: bool, back: function|string }
 	 * @param {Function} onJob  Called with every new payload.
 	 */
-	function ProgressView( root, job, links, onJob ) {
+	function ProgressView( root, job, links, onJob, onMissing ) {
 		this.root = root;
 		this.jobId = job.id;
 		this.links = links || {};
 		this.onJob = onJob;
+		this.onMissing = onMissing;
 		this.timer = null;
 		this.stopped = false;
 		this.request = 0;
@@ -339,6 +340,16 @@
 			}
 		} ).catch( function ( err ) {
 			if ( self.stopped || request !== self.request ) {
+				return;
+			}
+			// A deleted job, or one that belongs to somebody else: asking again cannot help.
+			if ( err && err.code === 'lingobridge_no_job' ) {
+				self.stopped = true;
+				self.parts = null;
+				add( clear( self.root ), callout( 'error', errorText( err ) ) );
+				if ( self.onMissing ) {
+					self.onMissing();
+				}
 				return;
 			}
 			// A short network or server hiccup does not stop the job, so keep looking.
@@ -1103,10 +1114,11 @@
 		deleteBtn.classList.add( 'lb-push' );
 		toolbar.appendChild( deleteBtn );
 
+		var itemsCard = el( 'section', { className: 'lb-card' }, [ toolbar, tableBox, pager ] );
 		add( self.root, [
 			el( 'p', { className: 'lb-actions' }, el( 'a', { className: 'lb-btn lb-btn--quiet', href: cfg.jobsUrl }, [ icon( 'prev', true ), el( 'span', { text: __( 'All jobs', 'lingobridge' ) } ) ] ) ),
 			head,
-			el( 'section', { className: 'lb-card' }, [ toolbar, tableBox, pager ] ),
+			itemsCard,
 		] );
 
 		function total() {
@@ -1160,6 +1172,9 @@
 				loaded = now;
 				load();
 			}
+		}, function () {
+			// No job: no item list, filters or delete button either.
+			itemsCard.hidden = true;
 		} );
 	};
 
