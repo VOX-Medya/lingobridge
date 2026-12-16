@@ -166,6 +166,10 @@ final class I18n {
 	public static function choice(): string {
 		$saved = get_option( Settings::OPTION, array() );
 		$code  = is_array( $saved ) && isset( $saved['ui_language'] ) ? (string) $saved['ui_language'] : '';
+		// Following WordPress is the common case: no need to look for language files on every request.
+		if ( '' === $code ) {
+			return '';
+		}
 		return isset( self::languages()[ $code ] ) ? $code : '';
 	}
 
