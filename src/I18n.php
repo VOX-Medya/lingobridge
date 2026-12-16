@@ -30,7 +30,7 @@ final class I18n {
 	private static $loading = false;
 
 	/**
-	 * Bundled interface languages, locale => name in that language. Names are not translated on purpose:
+	 * Installed interface languages, locale => name in that language. Names are not translated on purpose:
 	 * people look for their own language written in their own language.
 	 *
 	 * @return array<string,string>
@@ -48,14 +48,76 @@ final class I18n {
 			'ar'    => 'العربية',
 		);
 
+		$languages = self::installed_languages( $languages );
+
 		/**
 		 * Filters the interface languages offered on the settings screen.
-		 * A locale added here needs languages/lingobridge-{locale}.mo (or .l10n.php) and its JSON files.
+		 * A locale needs lingobridge-{locale}.mo (or .l10n.php) and its JSON files in
+		 * wp-content/languages/plugins/ or the plugin's languages/ folder.
 		 *
 		 * @param array<string,string> $languages Locale => name in that language.
 		 */
 		$filtered = apply_filters( 'lingobridge_interface_languages', $languages );
 		return is_array( $filtered ) ? $filtered : $languages;
+	}
+
+	/**
+	 * Keeps English and locales with installed translations.
+	 *
+	 * @param array<string,string> $languages Candidate languages keyed by locale.
+	 * @return array<string,string>
+	 */
+	private static function installed_languages( array $languages ): array {
+		foreach ( $languages as $locale => $name ) {
+			if ( 'en_US' !== $locale && '' === self::translation_file( $locale ) ) {
+				unset( $languages[ $locale ] );
+			}
+		}
+		return $languages;
+	}
+
+	/**
+	 * Checks both formats WordPress can load for an MO path.
+	 *
+	 * @param string $mofile Requested path.
+	 */
+	private static function has_translation( string $mofile ): bool {
+		return is_file( $mofile ) || ( '.mo' === substr( $mofile, -3 ) && is_file( substr( $mofile, 0, -3 ) . '.l10n.php' ) );
+	}
+
+	/**
+	 * Returns the MO path for WordPress, preferring an installed language pack.
+	 *
+	 * @param string $locale Locale to load.
+	 * @param bool   $bundled_only Whether WordPress already checked its own path.
+	 * @return string Empty when neither translation format is available.
+	 */
+	private static function translation_file( string $locale, bool $bundled_only = false ): string {
+		$name = self::DOMAIN . '-' . $locale . '.mo';
+		$pack = WP_LANG_DIR . '/plugins/' . $name;
+		if ( ! $bundled_only && self::has_translation( $pack ) ) {
+			return $pack;
+		}
+		$bundled = LINGOBRIDGE_DIR . 'languages/' . $name;
+		return self::has_translation( $bundled ) ? $bundled : '';
+	}
+
+	/**
+	 * Loads a resolved file without intercepting the nested request.
+	 *
+	 * @param string $mofile Resolved MO path.
+	 * @param string $locale Translation locale.
+	 */
+	private static function load_file( string $mofile, string $locale ): void {
+		if ( '' === $mofile ) {
+			return;
+		}
+		self::$loading = true;
+		try {
+			load_textdomain( self::DOMAIN, $mofile, $locale );
+		} finally {
+			self::$loading = false;
+		}
 	}
 
 	/**
@@ -70,16 +132,25 @@ final class I18n {
 	}
 
 	/**
-	 * Loads the chosen language once WordPress is ready, unless it is loaded already.
+	 * Loads the chosen language once WordPress is ready, unless it is loaded already. With no choice, loads the
+	 * plugin's own translation of the WordPress language when the site has no language pack for it.
 	 */
 	public static function load_chosen(): void {
 		$choice = self::choice();
-		if ( '' === $choice || 'en_US' === $choice || is_textdomain_loaded( self::DOMAIN ) ) {
+		if ( 'en_US' === $choice || is_textdomain_loaded( self::DOMAIN ) ) {
 			return;
 		}
-		self::$loading = true;
-		load_textdomain( self::DOMAIN, LINGOBRIDGE_DIR . 'languages/' . self::DOMAIN . '-' . $choice . '.mo', $choice );
-		self::$loading = false;
+		if ( '' === $choice ) {
+			// Following WordPress: a language pack in wp-content/languages/plugins is loaded by WordPress just in
+			// time. Without one, the translation shipped in the plugin's own languages folder is used, if any.
+			$locale = determine_locale();
+			if ( 'en_US' === $locale || self::has_translation( WP_LANG_DIR . '/plugins/' . self::DOMAIN . '-' . $locale . '.mo' ) ) {
+				return;
+			}
+			self::load_file( self::translation_file( $locale, true ), $locale );
+			return;
+		}
+		self::load_file( self::translation_file( $choice ), $choice );
 	}
 
 	/**
@@ -133,18 +204,25 @@ final class I18n {
 	 * @param string|null $locale   Locale WordPress wants to load.
 	 * @return bool True when we handled the domain.
 	 */
-	public static function override_load( $override, $domain, $mofile, $locale = null ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Filter signature.
+	public static function override_load( $override, $domain, $mofile, $locale = null ) {
 		if ( self::DOMAIN !== $domain || self::$loading ) {
 			return $override;
 		}
 		$choice = self::choice();
 		if ( '' === $choice ) {
-			return $override;
+			if ( $override || self::has_translation( $mofile ) ) {
+				return $override;
+			}
+			$locale  = $locale ?? determine_locale();
+			$bundled = self::translation_file( $locale, true );
+			if ( '' === $bundled ) {
+				return $override;
+			}
+			self::load_file( $bundled, $locale );
+			return true;
 		}
 		if ( 'en_US' !== $choice ) {
-			self::$loading = true;
-			load_textdomain( self::DOMAIN, LINGOBRIDGE_DIR . 'languages/' . self::DOMAIN . '-' . $choice . '.mo', $choice );
-			self::$loading = false;
+			self::load_file( self::translation_file( $choice ), $choice );
 		}
 		// English is the source language: nothing to load, the original strings are shown.
 		return true;
@@ -166,9 +244,18 @@ final class I18n {
 		if ( '' === $choice ) {
 			return $file;
 		}
-		if ( 'en_US' === $choice || ! preg_match( '/-([0-9a-f]{32})\.json$/', $file, $m ) ) {
+		if ( 'en_US' === $choice ) {
 			return false;
 		}
-		return LINGOBRIDGE_DIR . 'languages/' . self::DOMAIN . '-' . $choice . '-' . $m[1] . '.json';
+		if ( preg_match( '/-([0-9a-f]{32})\.json$/', $file, $m ) ) {
+			$name = self::DOMAIN . '-' . $choice . '-' . $m[1] . '.json';
+			foreach ( array( WP_LANG_DIR . '/plugins/', LINGOBRIDGE_DIR . 'languages/' ) as $directory ) {
+				if ( is_file( $directory . $name ) ) {
+					return $directory . $name;
+				}
+			}
+		}
+		// No file of the chosen language: English strings, never another language's.
+		return false;
 	}
 }

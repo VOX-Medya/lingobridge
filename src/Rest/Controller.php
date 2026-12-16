@@ -24,7 +24,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Routes under /wp-json/lingobridge/v1. Every route requires the lingobridge_translate capability
- * (administrators have it) and the REST nonce sent by the admin screens.
+ * (administrators have it) and the REST nonce sent by the admin screens. A job belongs to the user who
+ * started it: only that user and site administrators (manage_options) see it or control it.
  */
 final class Controller {
 
@@ -34,7 +35,8 @@ final class Controller {
 	 * Register routes.
 	 */
 	public static function register(): void {
-		$perm = array( self::class, 'can' );
+		$perm     = array( self::class, 'can' );
+		$job_perm = array( self::class, 'can_job' );
 
 		register_rest_route(
 			self::NS,
@@ -76,7 +78,7 @@ final class Controller {
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( self::class, 'job' ),
-				'permission_callback' => $perm,
+				'permission_callback' => $job_perm,
 				'args'                => array(
 					'id'   => array( 'sanitize_callback' => 'absint' ),
 					'tick' => array( 'sanitize_callback' => 'rest_sanitize_boolean' ),
@@ -89,7 +91,7 @@ final class Controller {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( self::class, 'job_action' ),
-				'permission_callback' => $perm,
+				'permission_callback' => $job_perm,
 				'args'                => array(
 					'id'     => array( 'sanitize_callback' => 'absint' ),
 					'action' => array(
@@ -105,7 +107,7 @@ final class Controller {
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( self::class, 'job_items' ),
-				'permission_callback' => $perm,
+				'permission_callback' => $job_perm,
 				'args'                => array(
 					'id'     => array( 'sanitize_callback' => 'absint' ),
 					'status' => array(
@@ -178,6 +180,24 @@ final class Controller {
 	}
 
 	/**
+	 * Permission check of the routes of one job: the general check, and the job must be the user's own
+	 * unless the user is a site administrator. Somebody else's job answers like a missing one.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return bool|\WP_Error
+	 */
+	public static function can_job( \WP_REST_Request $request ) {
+		if ( ! self::can() ) {
+			return false;
+		}
+		$job = JobRepository::get( absint( $request['id'] ) );
+		if ( ! $job || ! JobService::can_access( $job, get_current_user_id() ) ) {
+			return new \WP_Error( 'lingobridge_no_job', __( 'Job not found.', 'lingobridge' ), array( 'status' => 404 ) );
+		}
+		return true;
+	}
+
+	/**
 	 * GET /environment.
 	 *
 	 * @return \WP_REST_Response
@@ -221,7 +241,7 @@ final class Controller {
 	 */
 	public static function inventory( \WP_REST_Request $request ): \WP_REST_Response {
 		$scope                  = JobService::scope( (array) $request->get_json_params() );
-		$units                  = Inventory::units( $scope['source'], $scope );
+		$units                  = JobService::allowed_units( Inventory::units( $scope['source'], $scope ), get_current_user_id() );
 		$summary                = Inventory::summary( $units );
 		$summary['languages']   = count( $scope['langs'] );
 		$summary['total_chars'] = $summary['chars'] * max( 1, count( $scope['langs'] ) );
@@ -244,13 +264,14 @@ final class Controller {
 	}
 
 	/**
-	 * GET /jobs.
+	 * GET /jobs: the user's own jobs, or every job for a site administrator.
 	 *
 	 * @return \WP_REST_Response
 	 */
 	public static function list_jobs(): \WP_REST_Response {
-		$out = array();
-		foreach ( JobRepository::recent( 30 ) as $job ) {
+		$user = get_current_user_id();
+		$out  = array();
+		foreach ( JobRepository::recent( 30, JobService::sees_all_jobs( $user ) ? 0 : $user ) as $job ) {
 			$out[] = self::job_payload( (int) $job['id'] );
 		}
 		return rest_ensure_response( $out );
@@ -429,7 +450,7 @@ final class Controller {
 	}
 
 	/**
-	 * Item as sent to the browser.
+	 * Item as sent to the browser. Names and links of things the current user may not edit are left out.
 	 *
 	 * @param array<string,mixed> $item Item row.
 	 * @return array<string,mixed>
@@ -444,7 +465,9 @@ final class Controller {
 		$title  = '';
 		$edit   = '';
 		$view   = '';
-		if ( 'post' === $type ) {
+		if ( ! JobService::user_can_edit_unit( get_current_user_id(), $type, $id, (string) $item['object_sub'] ) ) {
+			$title = '#' . $id;
+		} elseif ( 'post' === $type ) {
 			$title = get_the_title( $id );
 			$title = '' !== $title ? $title : '#' . $id;
 			if ( $result ) {

@@ -19,7 +19,6 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		I18n::init();
-		load_plugin_textdomain( 'lingobridge', false, dirname( plugin_basename( LINGOBRIDGE_FILE ) ) . '/languages' );
 
 		Installer::maybe_upgrade();
 		Jobs\Scheduler::init();

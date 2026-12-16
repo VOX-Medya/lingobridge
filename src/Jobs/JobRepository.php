@@ -124,14 +124,20 @@ final class JobRepository {
 	/**
 	 * Recent jobs.
 	 *
-	 * @param int $limit Limit.
+	 * @param int $limit   Limit.
+	 * @param int $creator Only jobs started by this user; 0 for everybody's.
 	 * @return array<int,array<string,mixed>>
 	 */
-	public static function recent( int $limit = 20 ): array {
+	public static function recent( int $limit = 20, int $creator = 0 ): array {
 		global $wpdb;
 		$table = self::jobs_table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} ORDER BY id DESC LIMIT %d", $limit ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		if ( $creator > 0 ) {
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE created_by = %d ORDER BY id DESC LIMIT %d", $creator, $limit ) );
+		} else {
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} ORDER BY id DESC LIMIT %d", $limit ) );
+		}
+		// phpcs:enable
 		return array_values( array_filter( array_map( static fn( $id ) => self::get( (int) $id ), (array) $ids ) ) );
 	}
 
