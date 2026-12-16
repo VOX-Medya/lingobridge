@@ -68,6 +68,13 @@ final class I18n {
 	 * @return array<string,string>
 	 */
 	private static function installed_languages( array $languages ): array {
+		// Language packs from translate.wordpress.org for languages not named above; shown by their locale.
+		$packs = array_merge( (array) glob( WP_LANG_DIR . '/plugins/' . self::DOMAIN . '-*.mo' ), (array) glob( WP_LANG_DIR . '/plugins/' . self::DOMAIN . '-*.l10n.php' ) );
+		foreach ( $packs as $file ) {
+			if ( preg_match( '/^' . self::DOMAIN . '-([a-z]{2,3}(?:_[A-Z]{2})?(?:_[a-z0-9]+)?)\.(?:mo|l10n\.php)$/', wp_basename( $file ), $m ) && ! isset( $languages[ $m[1] ] ) ) {
+				$languages[ $m[1] ] = $m[1];
+			}
+		}
 		foreach ( $languages as $locale => $name ) {
 			if ( 'en_US' !== $locale && '' === self::translation_file( $locale ) ) {
 				unset( $languages[ $locale ] );

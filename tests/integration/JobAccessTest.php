@@ -234,6 +234,28 @@ class JobAccessTest extends TestCase {
 		$this->assertContains( 'Gizli yönetici taslağı', $titles );
 	}
 
+	public function test_links_to_a_translation_the_user_cannot_edit_are_not_shown(): void {
+		$alice = $this->translator();
+		$own   = $this->page( 'Alice kendi sayfası', $alice );
+		// A translation of her page that the administrator made and kept as a private draft.
+		$other = $this->page( 'Yöneticinin çevirisi', 1, 'draft' );
+		$job   = JobRepository::create(
+			'tr',
+			array( 'en' ),
+			array(),
+			array( array( 'type' => 'post', 'id' => $own, 'sub' => 'page', 'phase' => JobRepository::PHASE_POSTS, 'sort' => 0 ) ),
+			$alice
+		);
+		JobRepository::finish_item( (int) JobRepository::items( $job )[0]['id'], 'skipped', $other, 'Kept.' );
+
+		$row = $this->call( $alice, 'GET', "/jobs/$job/items" )->get_data()[0];
+		$this->assertSame( 'Alice kendi sayfası', $row['title'] );
+		$this->assertSame( '', $row['edit_url'] );
+		$this->assertSame( '', $row['view_url'] );
+		$row = $this->call( 1, 'GET', "/jobs/$job/items" )->get_data()[0];
+		$this->assertNotSame( '', $row['edit_url'] );
+	}
+
 	public function test_a_translators_job_holds_only_what_they_may_edit(): void {
 		$alice  = $this->translator();
 		$own    = $this->page( 'Alice kendi sayfası', $alice );

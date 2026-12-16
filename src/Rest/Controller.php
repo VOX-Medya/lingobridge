@@ -501,6 +501,11 @@ final class Controller {
 				$edit = admin_url( 'nav-menus.php?action=edit&menu=' . $result );
 			}
 		}
+		// The translation may belong to somebody else, for example one the job kept instead of writing over it.
+		if ( $result && in_array( $type, array( 'post', 'media' ), true ) && ! current_user_can( 'edit_post', $result ) ) {
+			$edit = '';
+			$view = '';
+		}
 		return array(
 			'id'       => (int) $item['id'],
 			'job_id'   => (int) ( $item['job_id'] ?? 0 ),

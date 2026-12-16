@@ -99,6 +99,15 @@ class I18nTest extends \PHPUnit\Framework\TestCase {
 		$this->assertArrayHasKey( 'xx_XX', $method->invoke( null, $candidates ) );
 	}
 
+	/**
+	 * A language pack from translate.wordpress.org for a language not in the list can be chosen.
+	 */
+	public function test_installed_pack_of_another_language_can_be_chosen(): void {
+		$this->install_pack_file( 'nl_NL', '.l10n.php' );
+		$this->assertArrayHasKey( 'nl_NL', I18n::languages() );
+		$this->assertSame( 'nl_NL', Settings::sanitize( array( 'ui_language' => 'nl_NL' ) )['ui_language'] );
+	}
+
 	public function test_sanitize_keeps_only_known_languages(): void {
 		$this->assertSame( 'de_DE', Settings::sanitize( array( 'ui_language' => 'de_DE' ) )['ui_language'] );
 		$this->assertSame( '', Settings::sanitize( array( 'ui_language' => 'xx_YY' ) )['ui_language'] );

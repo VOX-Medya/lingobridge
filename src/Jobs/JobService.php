@@ -136,6 +136,15 @@ final class JobService {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function allowed_units( array $units, int $user_id ): array {
+		if ( self::sees_all_jobs( $user_id ) ) {
+			// Site administrators may edit everything; the runner still checks every item before writing it.
+			return $units;
+		}
+		// One query per 500 posts instead of one per post for the edit_post checks below.
+		$post_ids = array_map( 'intval', wp_list_pluck( array_filter( $units, static fn( array $u ): bool => in_array( $u['type'], array( 'post', 'media' ), true ) ), 'id' ) );
+		foreach ( array_chunk( $post_ids, 500 ) as $chunk ) {
+			_prime_post_caches( $chunk, false, true );
+		}
 		return array_values(
 			array_filter(
 				$units,
@@ -159,11 +168,12 @@ final class JobService {
 		if ( empty( $scope['langs'] ) ) {
 			return new \WP_Error( 'lingobridge_no_langs', __( 'Choose at least one language.', 'lingobridge' ) );
 		}
-		$units = self::allowed_units( Inventory::units( $scope['source'], $scope ), $user_id );
+		$units = Inventory::units( $scope['source'], $scope );
 		if ( ! empty( $input['post_ids'] ) ) {
 			$wanted = array_map( 'intval', (array) $input['post_ids'] );
 			$units  = array_values( array_filter( $units, static fn( $u ) => 'post' === $u['type'] && in_array( (int) $u['id'], $wanted, true ) ) );
 		}
+		$units = self::allowed_units( $units, $user_id );
 		if ( empty( $units ) ) {
 			return new \WP_Error( 'lingobridge_nothing', __( 'There is nothing to translate in the chosen content types.', 'lingobridge' ) );
 		}
