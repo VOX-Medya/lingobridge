@@ -65,6 +65,33 @@ final class Runner {
 	}
 
 	/**
+	 * Advance one job for up to $budget seconds, under the same lock as run_all(). Used by the progress
+	 * screen, so a request for one job never moves other users' jobs.
+	 *
+	 * @param int $job_id Job id.
+	 * @param int $budget Seconds.
+	 * @return bool Whether the job still has work.
+	 */
+	public function run_one( int $job_id, int $budget ): bool {
+		if ( ! Wpml::is_active() ) {
+			return false;
+		}
+		$this->busy = ! $this->lock( $budget + self::LOCK_TTL );
+		if ( $this->busy ) {
+			return 'running' === JobRepository::status( $job_id );
+		}
+		try {
+			if ( function_exists( 'set_time_limit' ) ) {
+				@set_time_limit( $budget + 180 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			}
+			$this->run_job( $job_id, microtime( true ) + $budget );
+		} finally {
+			$this->unlock();
+		}
+		return 'running' === JobRepository::status( $job_id );
+	}
+
+	/**
 	 * Run all running jobs for up to $budget seconds.
 	 *
 	 * @param int $budget Seconds.

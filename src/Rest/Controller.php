@@ -278,7 +278,7 @@ final class Controller {
 	}
 
 	/**
-	 * GET /jobs/{id}. With tick=1 it also advances the job for a few seconds, so progress
+	 * GET /jobs/{id}. With tick=1 it also advances this job (and no other) for a few seconds, so progress
 	 * continues while the screen is open even when background processing is unreliable.
 	 *
 	 * @param \WP_REST_Request $request Request.
@@ -291,7 +291,8 @@ final class Controller {
 			return new \WP_Error( 'lingobridge_no_job', __( 'Job not found.', 'lingobridge' ), array( 'status' => 404 ) );
 		}
 		if ( $request['tick'] && 'running' === $job['status'] ) {
-			( new Runner() )->run_all( 8 );
+			// Only this job: a tick from one user must not move other users' jobs.
+			( new Runner() )->run_one( $job_id, 8 );
 		}
 		return rest_ensure_response( self::job_payload( $job_id ) );
 	}

@@ -7,7 +7,9 @@
  */
 
 use Lingobridge\Jobs\JobRepository;
+use Lingobridge\Content\Links;
 use Lingobridge\Jobs\JobService;
+use Lingobridge\Jobs\Runner;
 use Lingobridge\Wpml\Wpml;
 use PHPUnit\Framework\TestCase;
 
@@ -315,5 +317,83 @@ class JobAccessTest extends TestCase {
 		);
 		$this->assertSame( 400, $response->get_status() );
 		$this->assertSame( array(), $this->listed( $bob ) );
+	}
+
+	/**
+	 * Review of 2026-12-21: the link repair at the end of a job, a trial, a tick or a retry must not change
+	 * translations the job's creator may not edit.
+	 */
+	public function test_link_repair_leaves_translations_the_user_cannot_edit(): void {
+		global $wp_rewrite;
+		$old = get_option( 'permalink_structure' );
+		$wp_rewrite->set_permalink_structure( '/%postname%/' );
+		$wp_rewrite->flush_rules();
+		try {
+			$alice = $this->translator();
+			$admin = $this->page( 'Yönetici kaynak', 1 );
+			$this->run_job( $this->start( array( $admin ), 1 ) );
+			$foreign = Wpml::translation_id( $admin, 'page', 'en' );
+			$this->assertGreaterThan( 0, $foreign );
+			$this->assertFalse( user_can( $alice, 'edit_post', $foreign ) );
+
+			// The administrator's translation links to a page of Alice that has no translation yet.
+			$target = $this->page( 'Alice hedef', $alice );
+			$note   = '<a href="' . get_permalink( $target ) . '">Hedef</a>';
+			update_post_meta( $foreign, 'lb_note', $note );
+			update_post_meta( $foreign, Links::META, '0' );
+
+			// Alice's job translates the target, so the link could now be repaired, but it is not her page.
+			$this->run_job( $this->start( array( $target ), $alice ) );
+			$this->assertSame( 'done', JobRepository::status( (int) JobRepository::recent( 1, $alice )[0]['id'] ) );
+			$this->assertSame( $note, get_post_meta( $foreign, 'lb_note', true ), 'Job' );
+			$this->assertSame( '0', get_post_meta( $foreign, Links::META, true ), 'Job: marker kept' );
+
+			// A trial, a tick and a retry of Alice leave it alone too.
+			$trial = $this->call( $alice, 'POST', '/trial', array( 'post_id' => $this->page( 'Alice deneme', $alice ), 'lang' => 'en' ) );
+			$this->assertSame( 200, $trial->get_status() );
+			$job = $this->start( array( $this->page( 'Alice üçüncü', $alice ) ), $alice );
+			$this->assertSame( 200, $this->call( $alice, 'GET', "/jobs/$job", array( 'tick' => 1 ) )->get_status() );
+			$this->assertSame( 200, $this->call( $alice, 'POST', "/jobs/$job/action", array( 'action' => 'retry' ) )->get_status() );
+			$this->assertSame( $note, get_post_meta( $foreign, 'lb_note', true ), 'Trial, tick, retry' );
+			$this->assertSame( '0', get_post_meta( $foreign, Links::META, true ), 'Trial, tick, retry: marker kept' );
+
+			// The administrator's next job repairs it.
+			$this->run_job( $this->start( array( $this->page( 'Yönetici ikinci', 1 ) ), 1 ) );
+			$this->assertStringContainsString( \Lingobridge\Content\Context::permalink( Wpml::translation_id( $target, 'page', 'en' ) ), (string) get_post_meta( $foreign, 'lb_note', true ) );
+			$this->assertSame( '', get_post_meta( $foreign, Links::META, true ) );
+		} finally {
+			$wp_rewrite->set_permalink_structure( $old );
+			$wp_rewrite->flush_rules();
+		}
+	}
+
+	public function test_link_repair_ends_when_every_marked_post_is_skipped(): void {
+		$alice   = $this->translator();
+		$foreign = array();
+		for ( $i = 0; $i < 25; $i++ ) {
+			$foreign[] = $this->page( "Yönetici $i", 1 );
+			update_post_meta( end( $foreign ), Links::META, '0' );
+		}
+		wp_set_current_user( $alice );
+		$this->assertTrue( Links::finish( 999, 'tr', microtime( true ) + 10 ) );
+		wp_set_current_user( 1 );
+		foreach ( $foreign as $id ) {
+			$this->assertSame( '0', get_post_meta( $id, Links::META, true ) );
+		}
+	}
+
+	public function test_a_tick_advances_only_the_requested_job(): void {
+		$alice = $this->translator();
+		$bob   = $this->translator();
+		$a     = $this->start( array( $this->page( 'Alice bekleyen', $alice ) ), $alice );
+		$b     = $this->start( array( $this->page( 'Bob ilerleyen', $bob ) ), $bob );
+		$this->assertSame( 'running', JobRepository::status( $a ) );
+		$this->assertSame( 200, $this->call( $bob, 'GET', "/jobs/$b", array( 'tick' => 1 ) )->get_status() );
+		$this->assertSame( 0, JobRepository::counts( $b )['pending'] );
+		$this->assertSame( 1, JobRepository::counts( $a )['pending'], "Bob's tick moved Alice's job." );
+	}
+
+	private function run_job( int $job ): void {
+		( new Runner() )->run_job( $job, microtime( true ) + 30 );
 	}
 }

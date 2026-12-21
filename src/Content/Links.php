@@ -112,6 +112,10 @@ final class Links {
 	/**
 	 * Try the links again that had no translated page when they were written.
 	 *
+	 * Runs as the user who started the job (the runner switches to that user). Only translations that
+	 * user may edit are changed; every other post is left exactly as it is, its marker included, so a
+	 * job never rewrites content its creator could not edit by hand.
+	 *
 	 * @param int    $job_id   Job that has just translated its last item.
 	 * @param string $source   Source language.
 	 * @param float  $deadline Unix time with microseconds.
@@ -119,27 +123,17 @@ final class Links {
 	 */
 	public static function finish( int $job_id, string $source, float $deadline ): bool {
 		global $wpdb;
+		// Walk the marked posts by id: posts that are skipped keep their marker, so a query on the marker
+		// alone would return them again and again.
+		$after = 0;
 		do {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> %s LIMIT 20", self::META, (string) $job_id ) );
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> %s AND post_id > %d ORDER BY post_id ASC LIMIT 20", self::META, (string) $job_id, $after ) );
 			foreach ( $ids as $id ) {
-				$id   = (int) $id;
-				$lang = Wpml::post_language( $id );
-				$ctx  = new Context( $source, $lang, array() );
-				if ( '' !== $lang && $lang !== $source ) {
-					// The links change the translation's texts: keep its fingerprint valid when it was, or the
-					// next "update outdated" run would take the page for a hand-edited one.
-					$stored  = (string) get_post_meta( $id, '_lingobridge_target_hash', true );
-					$matched = '' !== $stored && PostWriter::target_hash( $id ) === $stored;
-					self::map_post_meta( $id, $ctx );
-					if ( $matched ) {
-						update_post_meta( $id, '_lingobridge_target_hash', PostWriter::target_hash( $id ) );
-					}
-				}
-				if ( $ctx->open_links ) {
-					update_post_meta( $id, self::META, (string) $job_id );
-				} else {
-					delete_post_meta( $id, self::META );
+				$id    = (int) $id;
+				$after = $id;
+				if ( current_user_can( 'edit_post', $id ) ) {
+					self::repair( $id, $job_id, $source );
 				}
 				if ( microtime( true ) >= $deadline ) {
 					return false;
@@ -147,5 +141,32 @@ final class Links {
 			}
 		} while ( $ids );
 		return true;
+	}
+
+	/**
+	 * Map the links of one translation again and update its marker. The caller checks edit_post.
+	 *
+	 * @param int    $id     Translated post.
+	 * @param int    $job_id Job.
+	 * @param string $source Source language.
+	 */
+	private static function repair( int $id, int $job_id, string $source ): void {
+		$lang = Wpml::post_language( $id );
+		$ctx  = new Context( $source, $lang, array() );
+		if ( '' !== $lang && $lang !== $source ) {
+			// The links change the translation's texts: keep its fingerprint valid when it was, or the
+			// next "update outdated" run would take the page for a hand-edited one.
+			$stored  = (string) get_post_meta( $id, '_lingobridge_target_hash', true );
+			$matched = '' !== $stored && PostWriter::target_hash( $id ) === $stored;
+			self::map_post_meta( $id, $ctx );
+			if ( $matched ) {
+				update_post_meta( $id, '_lingobridge_target_hash', PostWriter::target_hash( $id ) );
+			}
+		}
+		if ( $ctx->open_links ) {
+			update_post_meta( $id, self::META, (string) $job_id );
+		} else {
+			delete_post_meta( $id, self::META );
+		}
 	}
 }
