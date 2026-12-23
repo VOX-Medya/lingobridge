@@ -57,7 +57,7 @@ OpenAI, Anthropic Claude, Google Gemini, DeepL, Google Cloud Translation, OpenRo
 
 WPML Multilingual CMS (installed and licensed by you). This plugin uses WPML's public API and does not include any WPML code. For Yoast SEO, WPML's free Yoast SEO Multilingual add-on is recommended.
 
-The plugin's own screens are available in English, Turkish, German, French, Spanish, Italian, Portuguese (Brazil), Russian and Arabic. They follow your WordPress language, or the language you choose under Settings → Plugin language.
+Lingobridge screens are translated through translate.wordpress.org. They follow your WordPress language by default. To choose another language, go to Settings → Plugin language, which lists the languages installed on your site.
 
 Lingobridge is free and open source. Every feature is included; there is no paid version.
 
@@ -133,5 +133,5 @@ First release of the free, open-source rewrite.
 * Existing translations: keep, update outdated ones (hand edits kept) or translate again. Published URLs are never changed; "English slug" option.
 * Translation memory with a screen to search, edit and delete entries.
 * Services: OpenAI, Anthropic, Gemini, DeepL, Google Cloud Translation, OpenRouter, DeepSeek, Mistral, Groq, LibreTranslate and any OpenAI-compatible endpoint.
-* Plugin screens in English, Turkish, German, French, Spanish, Italian, Portuguese (Brazil), Russian and Arabic, with a "Plugin language" setting; full-width, mobile and right-to-left friendly screens.
+* Full-width, mobile-friendly screens support right-to-left layouts. Translations come through translate.wordpress.org and follow the WordPress language or the "Plugin language" setting, which lists languages installed on the site.
 * No licensing, no remote updates, no tracking; API keys stored encrypted.

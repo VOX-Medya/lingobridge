@@ -81,6 +81,79 @@ final class JobService {
 	}
 
 	/**
+	 * Whether a user sees and controls every job, not only their own. Site administrators do.
+	 *
+	 * @param int $user_id User.
+	 */
+	public static function sees_all_jobs( int $user_id ): bool {
+		return $user_id > 0 && user_can( $user_id, 'manage_options' );
+	}
+
+	/**
+	 * Whether a user may look at and control a job: the user who started it, or a site administrator.
+	 * The job runs as the user who started it, so nobody else may set it going again.
+	 *
+	 * @param array<string,mixed> $job     Job row.
+	 * @param int                 $user_id User.
+	 */
+	public static function can_access( array $job, int $user_id ): bool {
+		if ( $user_id <= 0 ) {
+			return false;
+		}
+		return (int) ( $job['created_by'] ?? 0 ) === $user_id || self::sees_all_jobs( $user_id );
+	}
+
+	/**
+	 * Whether a user may edit the object of a job item, with the same checks the runner makes before writing.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $type    post | term | menu | media | strings.
+	 * @param int    $id      Object id.
+	 * @param string $sub     Post type, taxonomy or string group.
+	 */
+	public static function user_can_edit_unit( int $user_id, string $type, int $id, string $sub ): bool {
+		switch ( $type ) {
+			case 'post':
+				return user_can( $user_id, 'edit_post', $id );
+			case 'term':
+				$taxonomy = get_taxonomy( $sub );
+				return $taxonomy && user_can( $user_id, $taxonomy->cap->edit_terms );
+			case 'menu':
+				return user_can( $user_id, 'edit_theme_options' );
+			case 'media':
+				return user_can( $user_id, 'upload_files' ) && user_can( $user_id, 'edit_post', $id );
+			case 'strings':
+				return user_can( $user_id, 'manage_options' );
+		}
+		return false;
+	}
+
+	/**
+	 * Leaves out what the user may not edit, so a job never holds (or reports) other people's content.
+	 *
+	 * @param array<int,array<string,mixed>> $units   Units from Inventory::units().
+	 * @param int                            $user_id User.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function allowed_units( array $units, int $user_id ): array {
+		if ( self::sees_all_jobs( $user_id ) ) {
+			// Site administrators may edit everything; the runner still checks every item before writing it.
+			return $units;
+		}
+		// One query per 500 posts instead of one per post for the edit_post checks below.
+		$post_ids = array_map( 'intval', wp_list_pluck( array_filter( $units, static fn( array $u ): bool => in_array( $u['type'], array( 'post', 'media' ), true ) ), 'id' ) );
+		foreach ( array_chunk( $post_ids, 500 ) as $chunk ) {
+			_prime_post_caches( $chunk, false, true );
+		}
+		return array_values(
+			array_filter(
+				$units,
+				static fn( array $u ): bool => self::user_can_edit_unit( $user_id, (string) $u['type'], (int) $u['id'], (string) ( $u['sub'] ?? '' ) )
+			)
+		);
+	}
+
+	/**
 	 * Start a site translation job.
 	 *
 	 * @param array<string,mixed> $input   Input.
@@ -100,6 +173,7 @@ final class JobService {
 			$wanted = array_map( 'intval', (array) $input['post_ids'] );
 			$units  = array_values( array_filter( $units, static fn( $u ) => 'post' === $u['type'] && in_array( (int) $u['id'], $wanted, true ) ) );
 		}
+		$units = self::allowed_units( $units, $user_id );
 		if ( empty( $units ) ) {
 			return new \WP_Error( 'lingobridge_nothing', __( 'There is nothing to translate in the chosen content types.', 'lingobridge' ) );
 		}
