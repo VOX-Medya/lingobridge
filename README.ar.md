@@ -4,6 +4,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · **العربية**
 
+**[التنزيل من WordPress.org](https://wordpress.org/plugins/lingobridge/)**
+
 > **يتطلب WPML.** ‏Lingobridge إضافة ترجمة لإضافة WPML Multilingual CMS. تملأ لغات موقعك المبني على WPML بترجمات بالذكاء الاصطناعي أو الترجمة الآلية، ولا تعمل بدون WPML الذي تثبّته وترخّصه بنفسك.
 
 ترجم موقع WordPress جاهزًا إلى لغات جديدة دفعة واحدة: الصفحات والمقالات، وElementor، ومكوّنات Gutenberg، وحقول ACF، وبيانات Yoast SEO / All in One SEO / Rank Math، والأسماء اللطيفة في الروابط، والتصنيفات، والقوائم، والصور، ومنتجات WooCommerce، والنماذج، ونصوص الموقع في WPML String Translation. يستخدم Lingobridge تثبيت WPML الخاص بك ومفتاح API الخاص بك لخدمة الترجمة. وهو مجاني ومفتوح المصدر (GPL-2.0-or-later): جميع الميزات مضمّنة، ولا توجد نسخة مدفوعة.
@@ -90,6 +92,8 @@
 - امتداد PHP ‏`sodium` (مضمّن مع PHP 7.2 فما فوق) لتخزين المفاتيح مشفّرة.
 
 ## التثبيت
+
+**من WordPress.org (موصى به).** انتقل إلى *الإضافات ← أضف جديد*، وابحث عن *Lingobridge*، ثم ثبّته وفعّله. يمكنك أيضًا تنزيله من [صفحته على WordPress.org](https://wordpress.org/plugins/lingobridge/).
 
 **من ملف ZIP لإصدار.** نزّل ملف ZIP، ثم انتقل إلى *الإضافات ← أضف جديد ← رفع إضافة* (*Plugins → Add New → Upload Plugin*)، وارفعه وفعّله.
 

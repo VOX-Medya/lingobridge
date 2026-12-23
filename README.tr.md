@@ -2,6 +2,8 @@
 
 [English](README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[WordPress.org'dan indir](https://wordpress.org/plugins/lingobridge/)**
+
 > **WPML gerektirir.** Lingobridge, WPML Multilingual CMS eklentisi için bir çeviri eklentisidir. WPML sitenizin dillerini yapay zekâ ya da makine çevirisiyle doldurur ve WPML olmadan çalışmaz; WPML'i kendiniz kurup lisanslarsınız.
 
 Hazır bir WordPress sitesini tek seferde yeni dillere çevirin: sayfalar ve yazılar, Elementor, Gutenberg blokları, ACF alanları, Yoast SEO / All in One SEO / Rank Math verileri, URL slug'ları, kategoriler, menüler, görseller, WooCommerce ürünleri, formlar ve WPML String Translation'daki site metinleri. Lingobridge kendi WPML kurulumunuzu ve kendi çeviri API anahtarınızı kullanır. Ücretsiz ve açık kaynaklıdır (GPL-2.0-or-later): tüm özellikler dahildir, ücretli bir sürümü yoktur.
@@ -88,6 +90,8 @@ Yapay zekâ modellerine site tanımınız ve çeviri talimatlarınız da gönder
 - Anahtarların şifreli saklanması için PHP `sodium` eklentisi (PHP 7.2 ve sonrasında yerleşik gelir).
 
 ## Kurulum
+
+**WordPress.org'dan (önerilen).** *Eklentiler → Yeni eklenti ekle* sayfasında *Lingobridge* diye aratın, kurun ve etkinleştirin. [WordPress.org sayfasından](https://wordpress.org/plugins/lingobridge/) da indirebilirsiniz.
 
 **Sürüm ZIP dosyasından.** ZIP dosyasını indirin, *Eklentiler → Yeni eklenti ekle → Eklenti yükle* sayfasına gidin, dosyayı yükleyin ve etkinleştirin.
 
