@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · **Русский** · [العربية](README.ar.md)
 
+**[Скачать с WordPress.org](https://wordpress.org/plugins/lingobridge/)**
+
 > **Требуется WPML.** Lingobridge — дополнение для перевода к плагину WPML Multilingual CMS. Он наполняет языковые версии вашего сайта на WPML переводами с помощью ИИ или машинного перевода и не работает без WPML, который вы устанавливаете и лицензируете сами.
 
 Переводите готовый сайт на WordPress на новые языки за один раз: страницы и записи, Elementor, блоки Gutenberg, поля ACF, данные Yoast SEO / All in One SEO / Rank Math, ярлыки URL, рубрики, меню, изображения, товары WooCommerce, формы и тексты сайта из WPML String Translation. Lingobridge использует вашу собственную установку WPML и ваш собственный API-ключ сервиса перевода. Плагин бесплатный и с открытым исходным кодом (GPL-2.0-or-later): все функции включены, платной версии нет.
@@ -88,6 +90,8 @@ WPML отлично хранит и выдаёт переводы: перекл�
 - PHP-расширение `sodium` (входит в PHP 7.2+) для зашифрованного хранения ключей.
 
 ## Установка
+
+**С WordPress.org (рекомендуется).** Перейдите в *Плагины → Добавить новый*, найдите *Lingobridge*, установите и активируйте. Плагин также можно скачать со [страницы на WordPress.org](https://wordpress.org/plugins/lingobridge/).
 
 **Из ZIP-архива выпуска.** Скачайте ZIP-архив, перейдите в *Плагины → Добавить новый → Загрузить плагин* (*Plugins → Add New → Upload Plugin*), загрузите его и активируйте.
 

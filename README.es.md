@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[Descargar desde WordPress.org](https://wordpress.org/plugins/lingobridge/)**
+
 > **Requiere WPML.** Lingobridge es un complemento de traducción para el plugin WPML Multilingual CMS. Rellena los idiomas de tu sitio WPML con traducciones por IA o automáticas y no funciona sin WPML, que instalas y licencias tú mismo.
 
 Traduce un sitio de WordPress terminado a nuevos idiomas de una sola vez: páginas y entradas, Elementor, bloques de Gutenberg, campos de ACF, datos de Yoast SEO / All in One SEO / Rank Math, slugs de URL, categorías, menús, imágenes, productos de WooCommerce, formularios y los textos del sitio de WPML String Translation. Lingobridge usa tu propia instalación de WPML y tu propia clave de API de traducción. Es libre y de código abierto (GPL-2.0-or-later): incluye todas las funciones y no existe ninguna versión de pago.
@@ -88,6 +90,8 @@ Los modelos de IA también reciben la descripción de tu sitio y tus instruccion
 - La extensión `sodium` de PHP (incluida en PHP 7.2+) para guardar las claves cifradas.
 
 ## Instalación
+
+**Desde WordPress.org (recomendado).** Ve a *Plugins → Añadir nuevo*, busca *Lingobridge*, instálalo y actívalo. También puedes descargarlo desde su [página de WordPress.org](https://wordpress.org/plugins/lingobridge/).
 
 **Desde un ZIP de una versión publicada.** Descarga el ZIP, ve a *Plugins → Añadir nuevo → Subir plugin* (*Plugins → Add New → Upload Plugin*), súbelo y actívalo.
 

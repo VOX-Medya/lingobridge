@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[Télécharger sur WordPress.org](https://wordpress.org/plugins/lingobridge/)**
+
 > **Nécessite WPML.** Lingobridge est un module de traduction pour l’extension WPML Multilingual CMS. Il remplit les langues de votre site WPML avec des traductions par IA ou automatiques et ne fonctionne pas sans WPML, que vous installez et dont vous détenez vous-même la licence.
 
 Traduisez un site WordPress terminé dans de nouvelles langues en une seule fois : pages et articles, Elementor, blocs Gutenberg, champs ACF, données Yoast SEO / All in One SEO / Rank Math, identifiants d’URL (slugs), catégories, menus, images, produits WooCommerce, formulaires et textes du site de WPML String Translation. Lingobridge utilise votre propre installation WPML et votre propre clé API de traduction. L’extension est gratuite et open source (GPL-2.0-or-later) : toutes les fonctionnalités sont incluses et il n’existe pas de version payante.
@@ -88,6 +90,8 @@ Les modèles d’IA reçoivent aussi la description de votre site et vos consign
 - L’extension PHP `sodium` (incluse dans PHP 7.2+) pour le stockage chiffré des clés.
 
 ## Installation
+
+**Depuis WordPress.org (recommandé).** Allez dans *Extensions → Ajouter une extension*, recherchez *Lingobridge*, installez-la et activez-la. Vous pouvez aussi la télécharger depuis sa [page WordPress.org](https://wordpress.org/plugins/lingobridge/).
 
 **À partir d’un ZIP de version.** Téléchargez le ZIP, allez dans *Extensions → Ajouter une extension → Téléverser une extension* (*Plugins → Add New → Upload Plugin*), téléversez-le et activez-le.
 
